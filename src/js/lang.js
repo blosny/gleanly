@@ -36,7 +36,15 @@ export const TRANSLATIONS = {
         recenter_btn: "Görünümü Ortala",
         sidebar_sequence_title: "OSRM Toplama & Müdahale Sırası",
         bes_dest_tag: "Hedef Santral Kantar Teslimi",
-        bes_dest_desc: "Samsun / Çarşamba (OSRM ≈ 53 km) • Alım koşulları santral yazışmasına dayanır"
+        bes_dest_desc: "Samsun / Çarşamba (OSRM ≈ 53 km) • Alım koşulları santral yazışmasına dayanır",
+        btn_weighbridge: "Kantar Fişi Gönder (WhatsApp)",
+        btn_reset_demo: "Sıfırla",
+        lbl_waste_profile: "Atık Türü & Havza Profili",
+        lbl_buyer_select: "Hedef Alıcı / Tesis Yönlendirmesi",
+        card_route_compare: "Plansız vs. Optimize & Net CO₂e",
+        card_forecast_14d: "14 Günlük Tonaj & Nem Tahmini",
+        lbl_priority_blocked: "Önce kapalı yolları gez (acil öncelik modu)",
+        btn_send_ai: "YZ ile Gönder"
     },
     en: {
         system_status: "SYSTEM ACTIVE: Ordu / Ünye Pilot Basin • Clean Energy & Biosecurity Infrastructure",
@@ -70,7 +78,15 @@ export const TRANSLATIONS = {
         recenter_btn: "Recenter View",
         sidebar_sequence_title: "OSRM Collection & Dispatch Queue",
         bes_dest_tag: "Target Power Plant Weighbridge Delivery",
-        bes_dest_desc: "Samsun / Çarşamba (OSRM ≈ 53 km) • Intake terms from plant correspondence"
+        bes_dest_desc: "Samsun / Çarşamba (OSRM ≈ 53 km) • Intake terms from plant correspondence",
+        btn_weighbridge: "Send Weighbridge Slip (WhatsApp)",
+        btn_reset_demo: "Reset",
+        lbl_waste_profile: "Waste Stream & Basin Profile",
+        lbl_buyer_select: "Target Buyer / Facility Routing",
+        card_route_compare: "Unplanned vs. Optimized & Net CO₂e",
+        card_forecast_14d: "14-Day Tonnage & Moisture Forecast",
+        lbl_priority_blocked: "Prioritize blocked village roads first",
+        btn_send_ai: "Send with AI"
     }
 };
 

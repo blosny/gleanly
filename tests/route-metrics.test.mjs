@@ -111,10 +111,11 @@ test('compareOrders computes distance savings, load-based fuel, and net CO2e acc
 });
 
 test('calculateNetCo2e subtracts transport emissions from avoided open-burning emissions', () => {
-    const res = calculateNetCo2e(10, 0.15, 0.075);
+    const res = calculateNetCo2e(10, 0.15, 0.075, 0.34);
     assert.ok(Math.abs(res.avoidedOpenBurningTons - 0.75) < 1e-9);
     assert.equal(res.transportEmissionTons, 0.15);
     assert.ok(Math.abs(res.netCo2eTons - 0.60) < 1e-9);
+    assert.ok(Math.abs(res.fossilDisplacementTons - 3.4) < 1e-9);
 
     // Very small load on a long haul can yield negative net CO2e
     const neg = calculateNetCo2e(1, 0.25, 0.075);

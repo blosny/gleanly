@@ -7,15 +7,35 @@
 import { WASTE_PROFILES, recommendBuyer } from './data.js?v=4';
 import { fetchUnyeWeather } from './weather.js?v=4';
 import { fetch14DayForecast } from './forecast.js?v=4';
-import { initMap, setMapContext, renderReports, updateFilterCounts, invalidateMapSize } from './map.js?v=4';
-import { initChatSimulator, updateChatWeather, updateChatProfile } from './chat.js?v=4';
+import { initMap, setMapContext, renderReports, updateFilterCounts, invalidateMapSize } from './map.js?v=5';
+import { initChatSimulator, updateChatWeather, updateChatProfile, sendWeighbridgeReceipt } from './chat.js?v=5';
 import { initModal } from './modal.js?v=2';
-import { initLanguage } from './lang.js';
+import { initLanguage } from './lang.js?v=5';
+
+const STORAGE_REPORTS_KEY = 'gleanly_reports_by_profile_v1';
+
+function loadSavedReports(profileKey) {
+    try {
+        const all = JSON.parse(localStorage.getItem(STORAGE_REPORTS_KEY) || '{}');
+        if (Array.isArray(all[profileKey]) && all[profileKey].length > 0) {
+            return all[profileKey];
+        }
+    } catch (e) {}
+    return WASTE_PROFILES[profileKey].reports.map(r => ({ ...r }));
+}
+
+function saveReports(profileKey, list) {
+    try {
+        const all = JSON.parse(localStorage.getItem(STORAGE_REPORTS_KEY) || '{}');
+        all[profileKey] = list;
+        localStorage.setItem(STORAGE_REPORTS_KEY, JSON.stringify(all));
+    } catch (e) {}
+}
 
 let activeProfileKey = 'hazelnut_husk';
 let activeProfile = WASTE_PROFILES[activeProfileKey];
 let activeBuyer = activeProfile.buyers[0];
-let reports = activeProfile.reports.map(r => ({ ...r }));
+let reports = loadSavedReports(activeProfileKey);
 let currentWeatherData = null;
 
 function escapeHtml(s) {
@@ -77,7 +97,7 @@ function setupProfileAndBuyerControls() {
             activeProfileKey = profileSel.value;
             activeProfile = WASTE_PROFILES[activeProfileKey] || WASTE_PROFILES.hazelnut_husk;
             activeBuyer = activeProfile.buyers[0];
-            reports = activeProfile.reports.map(r => ({ ...r }));
+            reports = loadSavedReports(activeProfileKey);
 
             populateBuyerSelect();
             updateChatProfile(activeProfile, activeBuyer);
@@ -291,6 +311,7 @@ function renderReportList() {
 
 function handleNewReport(newReport) {
     reports.unshift(newReport);
+    saveReports(activeProfileKey, reports);
     updateFilterCounts(reports);
     renderReports(reports, { isFiltered: false });
     updateMetrics();
@@ -298,6 +319,24 @@ function handleNewReport(newReport) {
     renderReportList();
     load14DayForecast();
 }
+
+window.triggerWeighbridgeReceipt = function() {
+    const totalUnits = reports.reduce((acc, cur) => acc + cur.sacks, 0);
+    const totalTons = Math.round(((totalUnits * activeProfile.kgPerUnit) / 1000) * 10) / 10;
+    const totalValueTL = Math.round(totalTons * activeBuyer.pricePerTonTL);
+    sendWeighbridgeReceipt(activeBuyer, activeProfile, totalTons, totalValueTL);
+};
+
+window.resetDemoReports = function() {
+    reports = activeProfile.reports.map(r => ({ ...r }));
+    saveReports(activeProfileKey, reports);
+    updateFilterCounts(reports);
+    renderReports(reports, { isFiltered: false });
+    updateMetrics();
+    updateBuyerSummaryCard();
+    renderReportList();
+    load14DayForecast();
+};
 
 function setupTabNavigation() {
     const tabButtons = document.querySelectorAll('.tab-btn');
@@ -311,11 +350,15 @@ function setupTabNavigation() {
             const targetContent = document.getElementById(targetId);
             if (targetContent) targetContent.classList.add('active');
             if (targetId === 'tab-operator') invalidateMapSize();
+            if (targetId === 'tab-farmer') {
+                const chatBody = document.getElementById('whatsapp-messages');
+                if (chatBody) chatBody.scrollTop = chatBody.scrollHeight;
+            }
         });
     });
 }
 
-window.switchRole = function(role) {
+window.switchRole = function (role) {
     const opBtn = document.getElementById('role-operator-btn');
     const faBtn = document.getElementById('role-farmer-btn');
     if (opBtn) opBtn.classList.toggle('active', role === 'operator');

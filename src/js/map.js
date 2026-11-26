@@ -300,7 +300,7 @@ export async function renderReports(reports, options = {}) {
     updateRouteTimeline(orderedStops);
 }
 
-window.panToVillage = function(village) {
+window.panToVillage = function (village) {
     const marker = markerMap[village];
     if (marker && mapInstance) {
         mapInstance.flyTo(marker.getLatLng(), 14, { duration: 0.8 });
@@ -341,6 +341,7 @@ function renderRouteComparisonCard(comparison, matrixSource) {
             <strong>Net Etki (Taşıma Düşülmüş):</strong>
             Önlenen <strong>${netImpact.avoidedOpenBurningTons.toFixed(2)} t</strong> − Taşıma <strong>${netImpact.transportEmissionTons.toFixed(2)} t</strong> =
             <strong style="color:${netImpact.netCo2eTons >= 0 ? '#167A45' : '#B91C1C'};">${netImpact.netCo2eTons.toFixed(2)} t CO₂e</strong><br/>
+            <span style="color:#0369A1;"><strong>Fosil Yakıt İkamesi (Ayrı Satır):</strong> ~${netImpact.fossilDisplacementTons.toFixed(2)} t CO₂e <small>(santral kömür/linyit ikamesi tahmini)</small></span><br/>
             <span style="font-size:0.68rem; color:#6B7A73;">Model tahmini (pilotta ölçülecek) · ${srcLabel}${modeNote}</span>
         </div>
     `;

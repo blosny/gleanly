@@ -85,9 +85,9 @@
                     </p>
 
                     <div class="hero-ctas">
-                        <a href="panel.html" class="btn btn-primary btn-lg">
+                        <a href="panel.html" class="btn btn-white btn-lg">
                             <span data-i18n="hero_cta_panel">Operatör Panelini Aç</span>
-                            <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                            <span class="btn-arrow">→</span>
                         </a>
                         <a href="panel.html?tab=farmer" class="btn btn-outline btn-lg" data-i18n="hero_cta_farmer">Çiftçi Bildirimi Yap</a>
                         <a href="simulasyon.html" class="btn-link-subtle" data-i18n="hero_cta_sim">Döngü Simülasyonu →</a>
@@ -150,12 +150,30 @@
                 <!-- Circular Strip -->
                 <div class="waste-strip" id="waste-strip"></div>
 
-                <!-- Filterable Catalog Cards -->
+                <!-- Filterable B2B Technical Catalog (app.biyolink.com inspired) -->
                 <div class="catalog-toolbar">
-                    <div class="filter-pills" id="filter-pills" role="group" aria-label="Atık Filtresi">
-                        <button type="button" class="filter-pill active" data-filter="all" aria-pressed="true" data-i18n="filter_all">Tümü (6)</button>
-                        <button type="button" class="filter-pill" data-filter="pilot" aria-pressed="false" data-i18n="filter_pilot">Aktif Pilot (1)</button>
-                        <button type="button" class="filter-pill" data-filter="planned" aria-pressed="false" data-i18n="filter_planned">Faz 2 Planlı (5)</button>
+                    <div class="catalog-toolbar-top">
+                        <div class="filter-pills" id="filter-pills" role="group" aria-label="Atık Filtresi">
+                            <button type="button" class="filter-pill active" data-filter="all" aria-pressed="true" data-i18n="filter_all">Tümü (6)</button>
+                            <button type="button" class="filter-pill" data-filter="pilot" aria-pressed="false" data-i18n="filter_pilot">Aktif Pilot (1)</button>
+                            <button type="button" class="filter-pill" data-filter="planned" aria-pressed="false" data-i18n="filter_planned">Faz 2 Planlı (5)</button>
+                        </div>
+                        <span class="catalog-count" id="catalog-count">6 atık akışı listeleniyor</span>
+                    </div>
+                    <div class="catalog-b2b-filters">
+                        <input type="search" id="catalog-search" class="catalog-input" aria-label="Atık türü veya bölge ara" placeholder="Atık türü, bölge veya alıcı ara...">
+                        <select id="catalog-form-filter" class="catalog-select" aria-label="Teslimat şekline göre filtrele">
+                            <option value="all">Tüm Teslimat Şekilleri</option>
+                            <option value="sack">Çuval / Dökme</option>
+                            <option value="bigbag">Big Bag</option>
+                            <option value="bale">Büyük Balya</option>
+                            <option value="chips">Mobil Kırma / Cips</option>
+                        </select>
+                        <select id="catalog-moisture-filter" class="catalog-select" aria-label="Azami nem eşiğine göre filtrele">
+                            <option value="100">Tüm Nem Eşikleri</option>
+                            <option value="25">Azami Nem ≤ %25 (Kuru)</option>
+                            <option value="35">Azami Nem ≤ %35 (Santral)</option>
+                        </select>
                     </div>
                 </div>
 
@@ -338,6 +356,6 @@
         <span data-i18n="fab_label">WhatsApp Bildirim Simülatörü</span>
     </a>
 
-    <script type="module" src="js/landing.js"></script>
+    <script type="module" src="js/landing.js?v=2"></script>
 </body>
 </html>

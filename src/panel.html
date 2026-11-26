@@ -189,7 +189,8 @@
                 <div class="kpi-progress-bar">
                     <div class="kpi-progress-fill" id="kpi-progress-fill" style="width: 66%;"></div>
                 </div>
-                <div class="kpi-footer-meta" id="kpi-progress-meta"><span>Günlük Hedef: 15 Ton</span><span>%66 Doluluk</span></div>
+                <div class="kpi-footer-meta" id="kpi-progress-meta"><span>Günlük Hedef: 15 Ton</span><span>%66
+                        Doluluk</span></div>
             </div>
 
             <div class="kpi-card">
@@ -230,7 +231,8 @@
                     <span class="kpi-pill red">Acil Müdahale</span>
                 </div>
                 <div class="kpi-value" id="metric-road-blocked" style="color:#B91C1C;">4 Nokta</div>
-                <div class="kpi-subtext" id="kpi-blocked-list" style="color:#B91C1C;">Pelitliyatak, Tekkiraz, Erenyurt, Yazkonağı</div>
+                <div class="kpi-subtext" id="kpi-blocked-list" style="color:#B91C1C;">Pelitliyatak, Tekkiraz, Erenyurt,
+                    Yazkonağı</div>
                 <div class="kpi-progress-bar">
                     <div class="kpi-progress-fill"
                         style="width: 100%; background:linear-gradient(90deg, #EF4444, #F87171);"></div>
@@ -262,18 +264,20 @@
         </section>
 
         <!-- Çoklu Atık Türü & Çoklu Alıcı Seçim Çubuğu (Ölçeklenebilir Platform) -->
-        <section class="panel-card" aria-label="Atık Profili ve Alıcı Seçimi" style="margin-bottom:16px; padding:14px 18px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;">
+        <section class="panel-card" aria-label="Atık Profili ve Alıcı Seçimi"
+            style="margin-bottom:16px; padding:14px 18px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;">
             <div style="display:flex; flex-wrap:wrap; align-items:center; gap:14px; flex:1;">
                 <div style="min-width:250px; flex:1;">
-                    <label for="waste-profile-select" style="display:block; font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:#5B6B61; margin-bottom:4px;">Atık Türü & Havza Profili</label>
+                    <label for="waste-profile-select" data-i18n="lbl_waste_profile" style="display:block; font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:#5B6B61; margin-bottom:4px;">Atık Türü & Havza Profili</label>
                     <select id="waste-profile-select" class="form-control" style="padding:8px 12px; font-size:0.86rem;"></select>
                 </div>
                 <div style="min-width:260px; flex:1;">
-                    <label for="buyer-facility-select" style="display:block; font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:#5B6B61; margin-bottom:4px;">Hedef Alıcı / Tesis Yönlendirmesi</label>
+                    <label for="buyer-facility-select" data-i18n="lbl_buyer_select" style="display:block; font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:#5B6B61; margin-bottom:4px;">Hedef Alıcı / Tesis Yönlendirmesi</label>
                     <select id="buyer-facility-select" class="form-control" style="padding:8px 12px; font-size:0.86rem;"></select>
                 </div>
             </div>
-            <div style="font-size:0.78rem; color:#167A45; background:rgba(22,122,69,0.09); border:1px solid rgba(22,122,69,0.22); padding:7px 12px; border-radius:999px; font-weight:600;" id="buyer-recommendation-pill">
+            <div style="font-size:0.78rem; color:#167A45; background:rgba(22,122,69,0.09); border:1px solid rgba(22,122,69,0.22); padding:7px 12px; border-radius:999px; font-weight:600;"
+                id="buyer-recommendation-pill">
                 Nem kuralına göre alıcı önerisi hesaplanıyor...
             </div>
         </section>
@@ -319,7 +323,8 @@
                             <svg class="icon-svg sm accent-green" viewBox="0 0 24 24">
                                 <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
                             </svg>
-                            <span id="map-corridor-title">OSRM Lojistik Koridoru: Ünye Kırsalı ➔ Çarşamba BES (27 MWe)</span>
+                            <span id="map-corridor-title">OSRM Lojistik Koridoru: Ünye Kırsalı ➔ Çarşamba BES (27
+                                MWe)</span>
                         </div>
                         <div class="map-header-tags">
                             <span class="tag-corridor" id="map-corridor-tag">Ordu / Ünye</span>
@@ -397,9 +402,10 @@
                             <span class="filter-chip">Tek Şerit Kapalı (4)</span>
                             <span class="filter-chip">Açık (2)</span>
                         </div>
-                        <label for="toggle-priority-blocked" style="display:inline-flex; align-items:center; gap:6px; font-size:0.74rem; color:#3D5247; margin:6px 0 8px; cursor:pointer;">
+                        <label for="toggle-priority-blocked"
+                            style="display:inline-flex; align-items:center; gap:6px; font-size:0.74rem; color:#3D5247; margin:6px 0 8px; cursor:pointer;">
                             <input type="checkbox" id="toggle-priority-blocked">
-                            <span>Önce kapalı yolları gez (acil öncelik modu)</span>
+                            <span data-i18n="lbl_priority_blocked">Önce kapalı yolları gez (acil öncelik modu)</span>
                         </label>
 
                         <div class="timeline-container" id="route-timeline-list">
@@ -408,14 +414,24 @@
                     </div>
 
                     <!-- Hedef Santral Kantar Teslim Özeti -->
-                    <div class="sidebar-card" style="border-left: 4px solid var(--accent-amber); background: linear-gradient(135deg, rgba(252, 253, 252, 0.95) 0%, rgba(201, 147, 94, 0.08) 100%);">
-                        <div style="font-size:0.68rem; color:#96622B; font-weight:700; text-transform:uppercase; letter-spacing:0.3px; margin-bottom:4px;">Hedef Teslim Noktası</div>
-                        <h4 id="sidebar-buyer-name" style="margin:0 0 4px 0; font-size:0.92rem; color:#0F2E24;">Oltan & Köleoğlu BES (27 MWe)</h4>
-                        <p id="sidebar-buyer-desc" style="font-size:0.75rem; color:#3D5247; margin:0 0 8px 0;">Samsun / Çarşamba (OSRM ≈ 53 km) • Alım koşulları santral yazışmasına dayanır</p>
-                        <div id="sidebar-buyer-stats" style="display:flex; justify-content:space-between; font-size:0.7rem; color:#167A45; border-top:1px solid rgba(15, 46, 36, 0.08); padding-top:6px;">
+                    <div class="sidebar-card"
+                        style="border-left: 4px solid var(--accent-amber); background: linear-gradient(135deg, rgba(252, 253, 252, 0.95) 0%, rgba(201, 147, 94, 0.08) 100%);">
+                        <div
+                            style="font-size:0.68rem; color:#96622B; font-weight:700; text-transform:uppercase; letter-spacing:0.3px; margin-bottom:4px;">
+                            Hedef Teslim Noktası</div>
+                        <h4 id="sidebar-buyer-name" style="margin:0 0 4px 0; font-size:0.92rem; color:#0F2E24;">Oltan &
+                            Köleoğlu BES (27 MWe)</h4>
+                        <p id="sidebar-buyer-desc" style="font-size:0.75rem; color:#3D5247; margin:0 0 8px 0;">Samsun /
+                            Çarşamba (OSRM ≈ 53 km) • Alım koşulları santral yazışmasına dayanır</p>
+                        <div id="sidebar-buyer-stats"
+                            style="display:flex; justify-content:space-between; font-size:0.7rem; color:#167A45; border-top:1px solid rgba(15, 46, 36, 0.08); padding-top:6px;">
                             <span>Toplam Yük: <strong>9.9 Ton</strong></span>
                             <span>Değer: <strong>19.800 ₺</strong></span>
                             <span>Önlenen: <strong>0.74 t CO₂e</strong></span>
+                        </div>
+                        <div style="display:flex; gap:8px; margin-top:10px;">
+                            <button type="button" id="btn-send-weighbridge" onclick="window.triggerWeighbridgeReceipt()" style="flex:1; background:#167A45; color:#FFFFFF; border:none; border-radius:8px; padding:7px 10px; font-size:0.75rem; font-weight:700; cursor:pointer;" data-i18n="btn_weighbridge">Kantar Fişi Gönder (WhatsApp)</button>
+                            <button type="button" id="btn-reset-demo" onclick="window.resetDemoReports()" style="background:transparent; color:#5B6B61; border:1px solid rgba(15,46,36,0.18); border-radius:8px; padding:7px 10px; font-size:0.74rem; font-weight:600; cursor:pointer;" title="Demo bildirimlerini sıfırla" data-i18n="btn_reset_demo">Sıfırla</button>
                         </div>
                     </div>
 
@@ -424,18 +440,21 @@
                             <svg class="icon-svg sm accent-amber" viewBox="0 0 24 24">
                                 <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
                             </svg>
-                            <span>Plansız vs. Optimize & Net CO₂e</span>
+                            <span data-i18n="card_route_compare">Plansız vs. Optimize & Net CO₂e</span>
                         </h4>
                         <div id="ai-route-info" style="font-size:0.8rem; color:#2F463B;">
-                            <strong>OSRM Matris Motoru:</strong> Gerçek yol mesafeleri ve yük bazlı yakıt hesaplanıyor...
+                            <strong>OSRM Matris Motoru:</strong> Gerçek yol mesafeleri ve yük bazlı yakıt
+                            hesaplanıyor...
                         </div>
                     </div>
 
                     <!-- 14 Günlük Tonaj & Nem Tahmini (Open-Meteo) -->
                     <div class="sidebar-card" style="border-left: 4px solid #0369A1;">
                         <h4>
-                            <svg class="icon-svg sm accent-blue" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg>
-                            <span>14 Günlük Tonaj & Nem Tahmini</span>
+                            <svg class="icon-svg sm accent-blue" viewBox="0 0 24 24">
+                                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+                            </svg>
+                            <span data-i18n="card_forecast_14d">14 Günlük Tonaj & Nem Tahmini</span>
                         </h4>
                         <div id="forecast-14d-body" style="font-size:0.78rem; color:#3D5247;">
                             Open-Meteo 14 günlük hava tahmini yükleniyor...
@@ -591,7 +610,7 @@
                         <!-- Serbest Metin YZ Mesaj Kutusu -->
                         <form id="whatsapp-freetext-form" style="display:flex; gap:8px; padding:10px 12px; background:#F1F5F2; border-top:1px solid rgba(15,46,36,0.1);">
                             <input type="text" id="whatsapp-freetext-input" class="form-control" aria-label="Serbest çiftçi mesajı yaz" placeholder="Serbest mesaj yaz: ör. Yazkonağı 45 çuval yol kapandı..." style="flex:1; padding:8px 12px; font-size:0.82rem; margin:0;">
-                            <button type="submit" class="btn-primary" style="width:auto; padding:8px 14px; font-size:0.8rem; white-space:nowrap;">YZ ile Gönder</button>
+                            <button type="submit" class="btn-primary" style="width:auto; padding:8px 14px; font-size:0.8rem; white-space:nowrap;" data-i18n="btn_send_ai">YZ ile Gönder</button>
                         </form>
 
                         <!-- Hızlı Çiftçi Diyalog Butonları (Jüri Simülasyonu) -->
@@ -603,8 +622,12 @@
                                 <span>Hızlı Çiftçi Soruları & Hasat Doğrulaması:</span>
                             </span>
                             <div class="quick-btns-row">
-                                <button type="button" class="quick-btn" onclick="window.askBotQuestion('harvest_confirm')" style="border-color:rgba(22,122,69,0.45); color:#167A45; font-weight:700;">
-                                    <svg class="icon-svg sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <button type="button" class="quick-btn"
+                                    onclick="window.askBotQuestion('harvest_confirm')"
+                                    style="border-color:rgba(22,122,69,0.45); color:#167A45; font-weight:700;">
+                                    <svg class="icon-svg sm" viewBox="0 0 24 24">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
                                     <span>Patoz bitti mi? (Evet!)</span>
                                 </button>
                                 <button type="button" class="quick-btn" onclick="window.askBotQuestion('weather')">
@@ -637,10 +660,15 @@
                                 </button>
                             </div>
                             <details style="margin-top:8px; font-size:0.74rem; color:#5B6B61;">
-                                <summary style="cursor:pointer; font-weight:600;" id="ai-engine-status-badge">Motor: Yerel NLP Ayrıştırıcı (Offline Hazır)</summary>
+                                <summary style="cursor:pointer; font-weight:600;" id="ai-engine-status-badge">Motor:
+                                    Yerel NLP Ayrıştırıcı (Offline Hazır)</summary>
                                 <form id="gemini-key-form" style="display:flex; gap:6px; margin-top:6px;">
-                                    <input type="text" id="gemini-api-key-input" autocomplete="off" class="form-control" aria-label="İsteğe bağlı Gemini API anahtarı" placeholder="İsteğe bağlı Gemini API Anahtarı (yalnızca tarayıcıda saklanır)" style="flex:1; padding:6px 10px; font-size:0.75rem; margin:0;">
-                                    <button type="submit" id="btn-save-gemini-key" class="quick-btn" style="white-space:nowrap;">Kaydet</button>
+                                    <input type="text" id="gemini-api-key-input" autocomplete="off" class="form-control"
+                                        aria-label="İsteğe bağlı Gemini API anahtarı"
+                                        placeholder="İsteğe bağlı Gemini API Anahtarı (yalnızca tarayıcıda saklanır)"
+                                        style="flex:1; padding:6px 10px; font-size:0.75rem; margin:0;">
+                                    <button type="submit" id="btn-save-gemini-key" class="quick-btn"
+                                        style="white-space:nowrap;">Kaydet</button>
                                 </form>
                             </details>
                         </div>
@@ -1382,7 +1410,10 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     
     <!-- Modüler ES6 Master Uygulama Scripti -->
-    <script type="module" src="js/app.js?v=4"></script>
+    <script type="module" src="js/app.js?v=5"></script>
+
+        <!-- Modüler ES6 Master Uygulama Scripti -->
+        <script type="module" src="js/app.js?v=4"></script>
 
 </body>
 

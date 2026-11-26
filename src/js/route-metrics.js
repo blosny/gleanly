@@ -14,6 +14,9 @@ export const FUEL_MODEL_DEFAULTS = {
     dieselKgCo2PerLiter: 2.68,
     // Açıkta yakmanın önlenen CH4 + N2O emisyonu (IPCC 2006 Vol.4 Tablo 2.5-2.6, AR5 GWP100)
     avoidedOpenBurningTonCo2ePerTon: 0.075,
+    // Santralde fosil yakıt ikamesi (ayrı raporlanır — fındık zürufu LHV ≈ 15 GJ/t, linyit/kömür ikamesi ~94.6 kg CO2/GJ × %30 çevrim)
+    // Kaynak: K1 (4.232 kcal/kg briket; yaş/ham için konservatif 12 GJ/t = ~0.34 t CO2e/t, pilotta doğrulanacak)
+    fossilDisplacementTonCo2ePerTon: 0.34,
     // OSRM erişilemezse kırsal yol viraj çarpanı
     fallbackRoadFactor: 1.32
 };
@@ -306,15 +309,22 @@ export function estimateLoadBasedFuel(orderIndices, stopTonsByIdx, matrix, start
 }
 
 /**
- * Taşıma emisyonu düşülmüş net CO2e hesabı (t CO2e)
+ * Taşıma emisyonu düşülmüş net CO2e hesabı (t CO2e) + ayrı satır olarak fosil yakıt ikamesi
  */
-export function calculateNetCo2e(totalTons, transportCo2eTons, avoidedPerTon = FUEL_MODEL_DEFAULTS.avoidedOpenBurningTonCo2ePerTon) {
+export function calculateNetCo2e(
+    totalTons,
+    transportCo2eTons,
+    avoidedPerTon = FUEL_MODEL_DEFAULTS.avoidedOpenBurningTonCo2ePerTon,
+    fossilDisplacementPerTon = FUEL_MODEL_DEFAULTS.fossilDisplacementTonCo2ePerTon
+) {
     const avoidedOpenBurningTons = totalTons * avoidedPerTon;
     const netCo2eTons = avoidedOpenBurningTons - transportCo2eTons;
+    const fossilDisplacementTons = totalTons * fossilDisplacementPerTon;
     return {
         avoidedOpenBurningTons,
         transportEmissionTons: transportCo2eTons,
-        netCo2eTons
+        netCo2eTons,
+        fossilDisplacementTons
     };
 }
 

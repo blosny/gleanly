@@ -178,10 +178,28 @@
                     <td>OSRM ölçümü, 11 Kasım 2026 (Ünye merkezi → Çarşamba ilçe merkezi). Santral kapısına olan gerçek mesafe farklı olabilir.</td>
                     <td><span class="pill calc">Hesaplandı</span></td>
                 </tr>
-                <tr>
-                    <td>Dizel tüketimi</td>
-                    <td>0,36 L/km</td>
-                    <td>Telemetri paneli için kullanılan tahmini katsayı.</td>
+                <tr id="d-yakit">
+                    <td>Yük bazlı dizel tüketimi ve taşıma emisyonu</td>
+                    <td>c_boş = 0,28 L/km · c_dolu = 0,42 L/km (25 t kapasite) · Dizel CO₂ = 2,68 kg/L</td>
+                    <td>Ağır vasıta yakıt tüketim aralığı (EMEP/EEA COPERT aralığı) ve standart dizel yakma emisyon faktörü (DEFRA/IPCC). Bacak bacak kümülatif yüke göre hesaplanır; net etki hesabından düşülür. Gerçek yakıt fişleri 2027 pilotunda ölçülecektir.</td>
+                    <td><span class="pill assume">Varsayım</span></td>
+                </tr>
+                <tr id="d-siralama">
+                    <td>OSRM sıralama mesafe azalması</td>
+                    <td>6 demo köyde 157,0 km → 144,9 km (%7,7 azalma)</td>
+                    <td>OSRM <code>table</code> servisiyle gerçek yol mesafe matrisi ve ≤9 durak Held-Karp / &gt;9 durak 2-opt çözümü (<code>src/js/route-metrics.js</code>).</td>
+                    <td><span class="pill calc">Hesaplandı</span></td>
+                </tr>
+                <tr id="d-ikame">
+                    <td>Santralde fosil yakıt ikamesi (ayrı satır)</td>
+                    <td>≈ 0,34 t CO₂e / ton kuru biyokütle (tahmini)</td>
+                    <td>Açık yakma önleme hesabına karıştırılmaz; ayrı satır olarak raporlanır. Konservatif 12 GJ/t alt ısıl değer (<a href="#k1">K1</a> briket 4.232 kcal/kg baz alınarak) ve kömür/linyit ikame faktörü varsayımına dayanır.</td>
+                    <td><span class="pill assume">Varsayım</span></td>
+                </tr>
+                <tr id="d-tahmin">
+                    <td>14 günlük tonaj ve nem tahmini</td>
+                    <td>Kuru (≤ %35) vs. ıslak (&gt; %35) yük ayrımı</td>
+                    <td>Open-Meteo 14 günlük canlı hava tahmininden (<a href="#k12">K12</a>) sezgisel yığın nem modeliyle türetilir (<code>src/js/forecast.js</code>). Saha nem ölçerleriyle kalibre edilecektir.</td>
                     <td><span class="pill assume">Varsayım</span></td>
                 </tr>
                 <tr id="d-kulleme">

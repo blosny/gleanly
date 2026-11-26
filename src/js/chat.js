@@ -137,7 +137,7 @@ export function initChatSimulator(weatherData, onReportAdded, activeProfile = nu
     }
 
     // 4. Global Hızlı Soru ve Köy Değiştirici Fonksiyonları
-    window.handleVillageSelectChange = function(select) {
+    window.handleVillageSelectChange = function (select) {
         const wrap = document.getElementById('custom-village-wrap');
         const input = document.getElementById('form-custom-village');
         if (select.value === '__custom__') {
@@ -148,7 +148,7 @@ export function initChatSimulator(weatherData, onReportAdded, activeProfile = nu
         }
     };
 
-    window.toggleCustomVillageInput = function() {
+    window.toggleCustomVillageInput = function () {
         const wrap = document.getElementById('custom-village-wrap');
         const select = document.getElementById('form-village');
         const input = document.getElementById('form-custom-village');
@@ -373,6 +373,35 @@ function handleQuickQuestion(type) {
         `;
         chatContainer.scrollTop = chatContainer.scrollHeight;
     }, 350);
+}
+
+export function sendWeighbridgeReceipt(buyer, profile, totalTons, totalValueTL) {
+    const chatContainer = document.getElementById('whatsapp-messages');
+    const timeStr = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+    const ticketNo = `GLN-${String(Date.now()).slice(-5)}`;
+    const compostKg = Math.round(totalTons * 55); // Örnek: ton başına ~55 kg kompost geri dönüşü
+
+    if (chatContainer) {
+        chatContainer.innerHTML += `
+            <div class="chat-bubble bot-bubble">
+                <span class="chat-sender">Gleanly Dijital Kantar Fişi (#${ticketNo}):</span>
+                <div style="background:#0F2E24; color:#F2F6F3; border:1px solid #34D399; border-radius:8px; padding:10px 12px; margin-top:4px; font-size:0.78rem; line-height:1.55;">
+                    <div style="color:#4FC984; font-weight:800; margin-bottom:4px;">TESLİMAT TAMAMLANDI ✓</div>
+                    <div><strong>Tesis:</strong> ${escapeHtml(buyer.name)}</div>
+                    <div><strong>Ürün:</strong> ${escapeHtml(profile.name)}</div>
+                    <div><strong>Net Tartım:</strong> ${totalTons.toFixed(1)} Ton (Nem ≤ %${buyer.maxMoisturePct})</div>
+                    <div><strong>Kantar Değeri:</strong> ${totalValueTL > 0 ? `${totalValueTL.toLocaleString('tr-TR')} ₺ + KDV` : 'Kompost Hattı Teslimi'}</div>
+                    <div style="border-top:1px solid rgba(255,255,255,0.14); margin-top:6px; padding-top:6px; color:#A7F3D0;">
+                        <strong>Çiftçi Kompost Hakkı:</strong> ~${compostKg} kg Trichoderma kompost dönüş seferine işlendi.
+                    </div>
+                </div>
+                <span class="chat-time">${timeStr}</span>
+            </div>
+        `;
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+
+    showToast(`Kantar Fişi #${ticketNo} WhatsApp asistanına iletildi (${totalTons.toFixed(1)} t)!`);
 }
 
 export function showToast(message) {

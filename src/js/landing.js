@@ -205,6 +205,9 @@ const WASTE_ITEMS = [
     {
         id: "hazelnut-husk",
         status: "pilot",
+        form: "sack",
+        maxMoisture: 35,
+        panelLink: "panel.html",
         img: "assets/faq/faq1_patoz.jpg",
         tr: {
             cat: "Tarımsal Atık • Karadeniz",
@@ -220,76 +223,91 @@ const WASTE_ITEMS = [
     {
         id: "olive-pomace",
         status: "planned",
-        icon: "droplet",
+        form: "bigbag",
+        maxMoisture: 25,
+        panelLink: "panel.html",
+        img: "assets/biomass/olive-pomace.jpg",
         tr: {
             cat: "Tarımsal Atık • Ege & Akdeniz",
             name: "Zeytin Pirinası & Çekirdeği",
-            specs: ["4.000–4.500 kcal/kg", "Dökme / Big Bag", "Biyokütle & Sanayi Kazanları"]
+            specs: ["4.000–4.500 kcal/kg", "Azami Nem ≤ %25", "Big Bag / Dökme", "Ersis · Komoliva · HRC"]
         },
         en: {
             cat: "Agricultural Residue • Aegean & Med.",
             name: "Olive Pomace & Pit",
-            specs: ["4,000–4,500 kcal/kg", "Bulk / Big Bag", "Biomass & Industrial Boilers"]
+            specs: ["4,000–4,500 kcal/kg", "Max Moisture ≤ 25%", "Big Bag / Bulk", "Ersis · Komoliva · HRC"]
         }
     },
     {
         id: "corn-stalk",
         status: "planned",
-        icon: "wheat",
+        form: "bale",
+        maxMoisture: 22,
+        panelLink: "panel.html",
+        img: "assets/biomass/corn-stalk.jpg",
         tr: {
             cat: "Tarla Artığı • Çukurova & İç Anadolu",
             name: "Mısır Sapı & Saman",
-            specs: ["Büyük Balya", "Yüksek Hacim", "BES & Çimento Tesisleri"]
+            specs: ["Büyük Balya", "Azami Nem ≤ %22", "Yüksek Hacim", "BES & Çimento Tesisleri"]
         },
         en: {
             cat: "Field Residue • Çukurova & Central",
             name: "Corn Stalk & Straw",
-            specs: ["Big Bale", "High Volume", "Biomass & Cement Plants"]
+            specs: ["Big Bale", "Max Moisture ≤ 22%", "High Volume", "Biomass & Cement Plants"]
         }
     },
     {
         id: "nut-shells",
         status: "planned",
+        form: "sack",
+        maxMoisture: 18,
+        panelLink: "panel.html",
         icon: "layers",
         tr: {
             cat: "Kabuklu Ürünler • Türkiye Geneli",
             name: "Fındık, Ceviz & Badem Kabuğu",
-            specs: ["> 4.000 kcal/kg", "Düşük Kül", "Sanayi & Sera Yakıtı"]
+            specs: ["> 4.000 kcal/kg", "Azami Nem ≤ %18", "Düşük Kül", "Sanayi & Sera Yakıtı"]
         },
         en: {
             cat: "Nut Shells • Nationwide",
             name: "Hazelnut, Walnut & Almond Shell",
-            specs: ["> 4,000 kcal/kg", "Low Ash", "Industrial & Greenhouse Fuel"]
+            specs: ["> 4,000 kcal/kg", "Max Moisture ≤ 18%", "Low Ash", "Industrial & Greenhouse Fuel"]
         }
     },
     {
         id: "pruning",
         status: "planned",
-        icon: "scissors",
+        form: "chips",
+        maxMoisture: 30,
+        panelLink: "panel.html",
+        img: "assets/faq/faq5_kompost.jpg",
         tr: {
             cat: "Bahçe Artığı • 4 Mevsim",
             name: "Meyve Bahçesi Budama Artığı",
-            specs: ["Mobil Kırma / Cips", "Kış Dönemi", "Mevsimsellik Dengeleyici"]
+            specs: ["Mobil Kırma / Cips", "Azami Nem ≤ %30", "Kış Dönemi", "Mevsimsellik Dengeleyici"]
         },
         en: {
             cat: "Orchard Residue • Off-Season",
             name: "Orchard Pruning Wood",
-            specs: ["Mobile Chipping", "Winter Season", "Seasonality Balancer"]
+            specs: ["Mobile Chipping", "Max Moisture ≤ 30%", "Winter Season", "Seasonality Balancer"]
         }
     },
     {
         id: "sunflower-cotton",
         status: "planned",
+        form: "bale",
+        maxMoisture: 25,
+        panelLink: "panel.html",
         icon: "sun",
         tr: {
             cat: "Tarla Artığı • Trakya & Ege",
             name: "Ayçiçek & Pamuk Sapı",
-            specs: ["Büyük Balya / Kırılmış", "Sonbahar Hasadı", "Bölgesel Biyokütle Alıcıları"]
+            specs: ["Büyük Balya / Kırılmış", "Azami Nem ≤ %25", "Sonbahar Hasadı", "Bölgesel Biyokütle Alıcıları"]
         },
         en: {
             cat: "Field Residue • Thrace & Aegean",
             name: "Sunflower & Cotton Stalk",
-            specs: ["Big Bale / Shredded", "Autumn Harvest", "Regional Biomass Buyers"]
+            specs: ["Big Bale / Shredded", "Max Moisture ≤ 25%", "Autumn Harvest", "Regional Biomass Buyers"]
         }
     }
 ];
@@ -297,6 +315,9 @@ const WASTE_ITEMS = [
 let currentLang = localStorage.getItem('gleanly_lang') || 'tr';
 let currentFilter = 'all';
 let selectedWasteId = null;
+let searchQuery = '';
+let selectedForm = 'all';
+let maxMoistureFilter = 100;
 
 function getIconSvg(name) {
     const map = {
@@ -349,31 +370,53 @@ function renderWasteStripAndCatalog() {
     }
 
     if (list) {
-        const filtered = selectedWasteId
-            ? WASTE_ITEMS.filter(i => i.id === selectedWasteId)
-            : WASTE_ITEMS.filter(i => currentFilter === 'all' || i.status === currentFilter);
-        list.innerHTML = filtered.map(item => {
-            const loc = item[currentLang] || item.tr;
-            const thumb = item.img
-                ? `<img src="${item.img}" alt="${loc.name}" loading="lazy">`
-                : getIconSvg(item.icon);
-            const badgeText = item.status === 'pilot' ? dict.badge_pilot : dict.badge_planned;
-            return `
-                <article class="catalog-card">
-                    <div class="waste-thumb" style="width:64px; height:64px;">${thumb}</div>
-                    <div class="catalog-card-body">
-                        <div class="catalog-card-top">
-                            <span class="catalog-cat">${loc.cat}</span>
-                            <span class="status-tag ${item.status}">${badgeText}</span>
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = WASTE_ITEMS.filter(i => {
+            if (selectedWasteId && i.id !== selectedWasteId) return false;
+            if (!selectedWasteId && currentFilter !== 'all' && i.status !== currentFilter) return false;
+            if (selectedForm !== 'all' && i.form !== selectedForm) return false;
+            if (i.maxMoisture > maxMoistureFilter) return false;
+            if (q) {
+                const loc = i[currentLang] || i.tr;
+                const hay = `${loc.name} ${loc.cat} ${loc.specs.join(' ')}`.toLowerCase();
+                if (!hay.includes(q)) return false;
+            }
+            return true;
+        });
+
+        const countEl = document.getElementById('catalog-count');
+        if (countEl) {
+            countEl.textContent = currentLang === 'en'
+                ? `${filtered.length} waste stream${filtered.length === 1 ? '' : 's'} shown`
+                : `${filtered.length} atık akışı listeleniyor`;
+        }
+
+        const ctaLabel = currentLang === 'en' ? 'Inspect in Operator Console →' : 'Operatör Panelinde İncele →';
+        list.innerHTML = filtered.length === 0
+            ? `<p style="grid-column:1/-1; color:var(--g-muted); text-align:center; padding:24px;">${currentLang === 'en' ? 'No matching biomass stream found for these filters.' : 'Seçili filtrelere uygun biyokütle akışı bulunamadı.'}</p>`
+            : filtered.map(item => {
+                const loc = item[currentLang] || item.tr;
+                const thumb = item.img
+                    ? `<img src="${item.img}" alt="${loc.name}" loading="lazy">`
+                    : getIconSvg(item.icon);
+                const badgeText = item.status === 'pilot' ? dict.badge_pilot : dict.badge_planned;
+                return `
+                    <article class="catalog-card">
+                        <div class="waste-thumb" style="width:68px; height:68px;">${thumb}</div>
+                        <div class="catalog-card-body">
+                            <div class="catalog-card-top">
+                                <span class="catalog-cat">${loc.cat}</span>
+                                <span class="status-tag ${item.status}">${badgeText}</span>
+                            </div>
+                            <h3>${loc.name}</h3>
+                            <div class="catalog-specs">
+                                ${loc.specs.map(s => `<span>${s}</span>`).join('')}
+                            </div>
+                            <a href="${item.panelLink || 'panel.html'}" class="catalog-card-action">${ctaLabel}</a>
                         </div>
-                        <h3>${loc.name}</h3>
-                        <div class="catalog-specs">
-                            ${loc.specs.map(s => `<span>${s}</span>`).join('')}
-                        </div>
-                    </div>
-                </article>
-            `;
-        }).join('');
+                    </article>
+                `;
+            }).join('');
     }
 }
 
@@ -461,6 +504,35 @@ function initLanding() {
     document.querySelectorAll('.filter-pill').forEach(btn => {
         btn.addEventListener('click', () => setFilter(btn.getAttribute('data-filter')));
     });
+
+    // B2B technical filters (search, delivery form, max moisture)
+    const searchInput = document.getElementById('catalog-search');
+    const formSel = document.getElementById('catalog-form-filter');
+    const moistSel = document.getElementById('catalog-moisture-filter');
+    if (searchInput) {
+        searchInput.addEventListener('input', () => {
+            searchQuery = searchInput.value;
+            selectedWasteId = null;
+            syncFilterPills();
+            renderWasteStripAndCatalog();
+        });
+    }
+    if (formSel) {
+        formSel.addEventListener('change', () => {
+            selectedForm = formSel.value;
+            selectedWasteId = null;
+            syncFilterPills();
+            renderWasteStripAndCatalog();
+        });
+    }
+    if (moistSel) {
+        moistSel.addEventListener('change', () => {
+            maxMoistureFilter = parseInt(moistSel.value, 10) || 100;
+            selectedWasteId = null;
+            syncFilterPills();
+            renderWasteStripAndCatalog();
+        });
+    }
 
     // Mobile nav toggle
     const burger = document.getElementById('nav-hamburger');

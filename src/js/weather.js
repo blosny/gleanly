@@ -3,9 +3,9 @@
  * Open-Meteo API (Açık ve Ücretsiz) Entegrasyonu
  */
 
-export async function fetchUnyeWeather() {
+export async function fetchUnyeWeather(lat = 41.1328, lon = 37.2844) {
     try {
-        const url = "https://api.open-meteo.com/v1/forecast?latitude=41.1328&longitude=37.2844&current=temperature_2m,relative_humidity_2m,precipitation,weather_code&timezone=Europe%2FIstanbul";
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,precipitation,weather_code&timezone=Europe%2FIstanbul`;
         const response = await fetch(url);
         if (response.ok) {
             const data = await response.json();

@@ -7,17 +7,19 @@
 const STORAGE_KEY = 'gleanly_faq_dismissed';
 let isFaqExpanded = false;
 
-export function initModal() {
+export function initModal(options = {}) {
+    const { suppressAutoOpen = false } = options;
+
     // 1. ESC tuşu ile kapatma desteği
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-            closeFaqModal();
+            closeFaqModal(true);
         }
     });
 
-    // 2. İlk ziyarette otomatik açılma (Sadece ilk 3 soru ile sade onboarding)
-    const isDismissed = sessionStorage.getItem(STORAGE_KEY);
-    if (!isDismissed) {
+    // 2. İlk ziyarette otomatik açılma (URL ?tab= ile doğrudan gelenlerde açılmaz)
+    const isDismissed = localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY);
+    if (!suppressAutoOpen && !isDismissed) {
         setTimeout(() => {
             openFaqModal(false); // İlk girişte sadece 3 temel soru
         }, 500);
@@ -74,6 +76,7 @@ export function closeFaqModal(rememberDismiss = false) {
 
         if (rememberDismiss) {
             sessionStorage.setItem(STORAGE_KEY, 'true');
+            localStorage.setItem(STORAGE_KEY, 'true');
         }
     }
 }

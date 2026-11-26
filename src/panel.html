@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gleanly | Operatör Paneli & Dinamik Rota</title>
+    
+    <meta name="description" content="Gleanly: Circular Resource Intelligence. Tarımsal biyokütleyi köyden alıcıya taşıyan lojistik platformu. İlk pilot: Ordu / Ünye, fındık zürufu.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Gleanly">
+    <meta property="og:title" content="Gleanly: Circular Resource Intelligence">
+    <meta property="og:description" content="Farm waste into clean energy and compost. Farmers report on WhatsApp, trucks are routed on real roads. First pilot: hazelnut husk, Ordu, Türkiye.">
+    <meta property="og:url" content="https://blosny.github.io/gleanly/panel.html">
+    <meta property="og:image" content="https://blosny.github.io/gleanly/assets/og-image.png">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="576">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+    <!-- Leaflet CSS (Açık Kaynak Harita - Sıfır Token) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    
+    <!-- CSS Stilleri (Modüler Mimari Master Entrypoint) -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Üst Kurumsal Durum Şeridi (B2B Canlı Sistem Göstergesi) -->
+        <div class="system-status-bar">
+            <div class="status-badge-live">
+                <span class="live-dot"></span>
+                <span data-i18n="system_status">SİSTEM AKTİF: Ordu / Ünye Pilot Sahası • Temiz Enerji & Biyo-Güvenlik Altyapısı</span>
+            </div>
+            <div class="status-partners">
+                <span data-i18n="partner_bes">Hedef: Oltan & Köleoğlu Çarşamba BES (27 MWe)</span>
+                <span class="sep">•</span>
+                <span data-i18n="protocol">Climathon 2026 · Siemens × YGA × UP School</span>
+            </div>
+        </div>
+
+        <!-- Üst Başlık & Marka & Rol Seçici -->
+        <header class="app-header">
+            <div class="brand-wrapper">
+                <a href="index.html" aria-label="Gleanly Ana Sayfa">
+                    <img src="assets/logo.png" alt="Gleanly Logo" class="brand-logo-img">
+                </a>
+                <div>
+                    <h1 class="brand-title">
+                        Gleanly
+                        <span style="font-size:0.72rem; vertical-align:middle; background:rgba(30, 158, 90, 0.18); border:1px solid rgba(30, 158, 90, 0.35); color:#167A45; padding:3px 9px; border-radius:12px; font-weight:700; letter-spacing:0.4px;">B2B PLATFORM</span>
+                    </h1>
+                    <p class="brand-subtitle" data-i18n="brand_subtitle">
+                        <span>Circular Resource Intelligence</span>
+                        <span>•</span>
+                        <span>Tarımsal Biyokütle Lojistiği · İlk pilot: Ordu / Ünye, fındık zürufu</span>
+                    </p>
+                    <div class="brand-badges">
+                        <span class="badge badge-cop">
+                            <svg class="icon-svg sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+                            <span>COP31: Cutting Waste by Half</span>
+                        </span>
+                        <span class="badge badge-siemens">
+                            <svg class="icon-svg sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                            <span>Siemens: Resource Efficiency</span>
+                        </span>
+                        <span class="badge badge-unye">
+                            <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            <span>Ordu / Ünye</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="header-right-controls">
+                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:flex-end;">
+                    <!-- Ana Sayfaya Dön -->
+                    <a href="index.html" class="btn-faq-trigger" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px;">
+                        <svg class="icon-svg sm" aria-hidden="true" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                        <span data-i18n="nav_home">Ana Sayfa</span>
+                    </a>
+
+                    <!-- Bilgi Merkezi & SSS Butonu -->
+                    <button class="btn-faq-trigger" id="btn-open-faq" onclick="window.openFaqModal(true)">
+                        <svg class="icon-svg sm accent-amber" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                        <span data-i18n="btn_faq">Saha Rehberi & SSS</span>
+                    </button>
+
+                    <!-- İnteraktif Döngü Simülasyonu Butonu -->
+                    <a href="simulasyon.html" target="_blank" rel="noopener noreferrer" class="btn-faq-trigger" style="text-decoration:none; display:inline-flex; align-items:center; gap:6px; background:rgba(30, 158, 90, 0.12); border:1px solid rgba(30, 158, 90, 0.35); color:#167A45;">
+                        <svg class="icon-svg sm" aria-hidden="true" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+                        <span data-i18n="nav_sim_ext">Döngü Simülasyonu ↗</span>
+                    </a>
+
+                    <!-- Rol Değiştirici (Jüri için Hızlı Deneyim) -->
+                    <div class="role-switcher-container">
+                        <button class="role-btn active" id="role-operator-btn" onclick="switchRole('operator')">
+                            <svg class="icon-svg sm" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+                            <span data-i18n="role_operator">Operatör Paneli</span>
+                        </button>
+                        <button class="role-btn" id="role-farmer-btn" onclick="switchRole('farmer')">
+                            <svg class="icon-svg sm" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                            <span data-i18n="role_farmer">Çiftçi Görünümü</span>
+                        </button>
+                    </div>
+
+                    <!-- Dil Seçici (TR / EN) -->
+                    <div class="lang-toggle-container">
+                        <button class="lang-btn active" id="lang-btn-tr" onclick="window.switchLanguage('tr')">TR</button>
+                        <button class="lang-btn" id="lang-btn-en" onclick="window.switchLanguage('en')">EN</button>
+                    </div>
+                </div>
+
+                <!-- Canlı Hava Durumu Çipi -->
+                <div id="weather-badge">
+                    <div class="weather-chip">
+                        <svg class="icon-svg sm accent-amber" viewBox="0 0 24 24"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path></svg>
+                        <span>Mikroklima Yükleniyor...</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- KPI / Metrik Kartları (B2B Zenginleştirilmiş) -->
+        <section class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-header-row">
+                    <div class="kpi-label">
+                        <svg class="icon-svg sm accent-green" viewBox="0 0 24 24"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"></line><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                        <span>Bildirilen Gapçuk</span>
+                    </div>
+                    <span class="kpi-pill green">Demo verisi</span>
+                </div>
+                <div class="kpi-value" id="metric-sacks">220 Çuval</div>
+                <div class="kpi-subtext" id="metric-tons">9.9 Ton Biyokütle • 45 kg / çuval ort.</div>
+                <div class="kpi-progress-bar"><div class="kpi-progress-fill" style="width: 73%;"></div></div>
+                <div class="kpi-footer-meta"><span>Kapasite Hedefi: 300 Çuval/Gün</span><span>%73 Doluluk</span></div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-header-row">
+                    <div class="kpi-label">
+                        <svg class="icon-svg sm accent-amber" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v10M9 9.5c0-1.4 1.3-2.5 3-2.5s3 1.1 3 2.5c0 2.5-6 1.5-6 4s1.3 2.5 3 2.5 3-1.1 3-2.5"></path></svg>
+                        <span>Çarşamba BES Değeri</span>
+                    </div>
+                    <span class="kpi-pill amber">27 MWe</span>
+                </div>
+                <div class="kpi-value" id="metric-val-tl">19.800 ₺</div>
+                <div class="kpi-subtext" id="metric-val-usd">9.9 t × 2.000 ₺/t</div>
+                <div class="kpi-progress-bar"><div class="kpi-progress-fill" style="width: 100%; background:linear-gradient(90deg, #C9935E, #FBBF24);"></div></div>
+                <div class="kpi-footer-meta"><span>Kantar teslim, KDV hariç</span><a href="kaynakca.html#d-fiyat" target="_blank" rel="noopener noreferrer" style="color:inherit;">Kaynak ↗</a></div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-header-row">
+                    <div class="kpi-label">
+                        <svg class="icon-svg sm accent-red" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                        <span>Tek Şerit Yol Blokajı</span>
+                    </div>
+                    <span class="kpi-pill red">Acil Müdahale</span>
+                </div>
+                <div class="kpi-value" id="metric-road-blocked" style="color:#B91C1C;">4 Nokta</div>
+                <div class="kpi-subtext" style="color:#FC8181;">Pelitliyatak, Tekkiraz, Erenyurt, Yazkonağı</div>
+                <div class="kpi-progress-bar"><div class="kpi-progress-fill" style="width: 100%; background:linear-gradient(90deg, #EF4444, #F87171);"></div></div>
+                <div class="kpi-footer-meta"><span>Öncü Kepçe Sevk Durumu</span><span>Aktif Takip ↗</span></div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-header-row">
+                    <div class="kpi-label">
+                        <svg class="icon-svg sm accent-green" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>
+                        <span>Engellenen Emisyon</span>
+                    </div>
+                    <span class="kpi-pill blue">IPCC 2006</span>
+                </div>
+                <div class="kpi-value" id="metric-co2" style="color:#167A45;">0.74 Ton CO₂e</div>
+                <div class="kpi-subtext">Açıkta Yakma (CH₄ + N₂O)</div>
+                <div class="kpi-progress-bar"><div class="kpi-progress-fill" style="width: 85%; background:linear-gradient(90deg, #0284C7, #38BDF8);"></div></div>
+                <div class="kpi-footer-meta"><span>Biyojenik CO₂ hariç</span><a href="kaynakca.html#d-co2" target="_blank" rel="noopener noreferrer" style="color:inherit;">Metodoloji ↗</a></div>
+            </div>
+        </section>
+
+        <!-- Tab Butonları -->
+        <nav class="tabs-nav">
+            <button class="tab-btn active" data-target="tab-operator" id="tab-btn-operator">
+                <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"></circle><path d="M9 19h8.5a4.5 4.5 0 0 0 0-9H7a4 4 0 0 1 0-8h11"></path><polyline points="15 5 18 2 21 5"></polyline></svg>
+                <span>1. GleanlyRoute™ (Dinamik Rota & BES Paneli)</span>
+            </button>
+            <button class="tab-btn" data-target="tab-farmer" id="tab-btn-farmer">
+                <svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                <span>2. GleanlyBot™ (Çiftçi WhatsApp & Bildirim)</span>
+            </button>
+            <button class="tab-btn" data-target="tab-disease" id="tab-btn-disease">
+                <svg class="icon-svg" viewBox="0 0 24 24"><path d="M6 18h8"></path><path d="M3 22h18"></path><path d="M14 22a7 7 0 1 0 0-14h-1"></path><path d="M9 14h2"></path><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"></path><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"></path></svg>
+                <span>3. GleanlyBio™ (Külleme Tahmini & Biyomimikri)</span>
+            </button>
+        </nav>
+
+        <!-- ============================================== -->
+        <!-- TAB 1: OPERATÖR PANELİ & OSRM GERÇEK HARİTA    -->
+        <!-- ============================================== -->
+        <div id="tab-operator" class="tab-content active">
+            <div class="map-layout">
+                <!-- Gerçek Harita ve Telemetri Kolonu -->
+                <div class="map-view-column">
+                    <div class="map-header-bar">
+                        <div class="map-header-title">
+                            <svg class="icon-svg sm accent-green" viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>
+                            <span>OSRM Lojistik Koridoru: Ünye Kırsalı ➔ Çarşamba BES (27 MWe)</span>
+                        </div>
+                        <div class="map-header-tags">
+                            <span class="tag-corridor">D010 Sahil Arter</span>
+                            <button class="btn-center-map" id="btn-recenter-map">Görünümü Ortala</button>
+                        </div>
+                    </div>
+
+                    <div id="map" class="map-container"></div>
+
+                    <div class="map-telemetry-bar">
+                        <div class="telemetry-item">
+                            <svg class="icon-svg sm accent-amber" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                            <div>
+                                <small data-i18n="telemetry_cycle">Döngü Süresi</small>
+                                <strong id="telemetry-cycle-time">115 Dakika</strong>
+                            </div>
+                        </div>
+                        <div class="telemetry-item">
+                            <svg class="icon-svg sm accent-blue" viewBox="0 0 24 24"><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                            <div>
+                                <small data-i18n="telemetry_distance">Toplam Mesafe</small>
+                                <strong id="telemetry-distance">78.4 km</strong>
+                            </div>
+                        </div>
+                        <div class="telemetry-item">
+                            <svg class="icon-svg sm accent-amber" viewBox="0 0 24 24"><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                            <div>
+                                <small data-i18n="telemetry_diesel">Dizel Sarfiyatı</small>
+                                <strong id="telemetry-diesel">28.5 Litre</strong>
+                            </div>
+                        </div>
+                        <div class="telemetry-item">
+                            <svg class="icon-svg sm accent-green" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                            <div>
+                                <small data-i18n="telemetry_truck">Filo Taşıma Kapasitesi</small>
+                                <strong id="telemetry-truck-load">9.9 Ton / 25t Tır (%40)</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Harita Yan Paneli -->
+                <div class="map-sidebar">
+                    <div class="sidebar-card">
+                        <h4>
+                            <svg class="icon-svg sm accent-green" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                            <span>OSRM Toplama & Müdahale Sırası</span>
+                        </h4>
+
+                        <!-- Durak Filtreleri -->
+                        <div class="sidebar-filter-row">
+                            <span class="filter-chip active">Tümü (6)</span>
+                            <span class="filter-chip">Tek Şerit Kapalı (4)</span>
+                            <span class="filter-chip">Açık (2)</span>
+                        </div>
+
+                        <div class="timeline-container" id="route-timeline-list">
+                            <!-- JS ile sıralı duraklar (#1, #2...) eklenecek -->
+                        </div>
+                    </div>
+
+                    <!-- Hedef Santral Kantar Teslim Özeti -->
+                    <div class="sidebar-card" style="border-left: 4px solid var(--accent-amber); background: linear-gradient(135deg, rgba(252, 253, 252, 0.95) 0%, rgba(201, 147, 94, 0.08) 100%);">
+                        <div style="font-size:0.68rem; color:#96622B; font-weight:700; text-transform:uppercase; letter-spacing:0.3px; margin-bottom:4px;">Hedef Santral Kantar Teslimi</div>
+                        <h4 style="margin:0 0 4px 0; font-size:0.92rem; color:#0F2E24;">Oltan & Köleoğlu BES (27 MWe)</h4>
+                        <p style="font-size:0.75rem; color:#3D5247; margin:0 0 8px 0;">Samsun / Çarşamba (OSRM ≈ 53 km) • Alım koşulları santral yazışmasına dayanır</p>
+                        <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:#167A45; border-top:1px solid rgba(15, 46, 36, 0.08); padding-top:6px;">
+                            <span>Toplam Yük: <strong>9.9 Ton</strong></span>
+                            <span>Değer: <strong>19.800 TL</strong></span>
+                            <span>CO₂e: <strong>0.74 t Önleme</strong></span>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-card" style="border-left: 4px solid var(--primary);">
+                        <h4>
+                            <svg class="icon-svg sm accent-amber" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                            <span>AI Rota & Yakıt Tasarrufu</span>
+                        </h4>
+                        <p id="ai-route-info" style="font-size:0.8rem; color:#81E6D9;">
+                            <svg class="icon-svg sm" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg>
+                            <strong>OSRM Gerçek Yol Motoru:</strong> Asfalt ve köy yolları taranıyor...
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- TAB 2: ÇİFTÇİ BİLDİRİM & WHATSAPP SİMÜLATÖRÜ  -->
+        <!-- ============================================== -->
+        <div id="tab-farmer" class="tab-content">
+            <div class="two-col-layout">
+                <!-- Sol Kolon: Çiftçi Formu -->
+                <div class="panel-card">
+                    <h3 class="panel-title">
+                        <svg class="icon-svg accent-green" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                        <span>Yeni Gapçuk Bildirimi Yap</span>
+                    </h3>
+                    <p class="panel-desc">Çiftçi karmaşık mobil uygulamalar indirmeden patoz bittiğinde tek tıkla konum atar.</p>
+
+                    <form id="farmer-report-form">
+                        <div class="form-group">
+                            <label for="form-farmer">Ad Soyad / Hane Temsilcisi</label>
+                            <input type="text" id="form-farmer" class="form-control" placeholder="Örn: Kemal Şensoy" required>
+                        </div>
+
+                        <div class="form-group">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+                                <label for="form-village" style="margin-bottom:0;">Bulunduğunuz Köy / Mahalle</label>
+                                <button type="button" id="btn-toggle-custom-village" onclick="window.toggleCustomVillageInput()" style="background:transparent; border:none; color:#167A45; font-size:0.75rem; font-weight:600; cursor:pointer; text-decoration:underline;">+ Farklı Köy Yaz</button>
+                            </div>
+                            <select id="form-village" class="form-control" onchange="window.handleVillageSelectChange(this)">
+                                <option value="Dereköy / Kadıhan Mah." selected>Dereköy / Kadıhan Mah.</option>
+                                <option value="Yazkonağı Köyü">Yazkonağı Köyü</option>
+                                <option value="Tekkiraz Mahallesi">Tekkiraz Mahallesi</option>
+                                <option value="Yeşilkent Köyü">Yeşilkent Köyü</option>
+                                <option value="Pelitliyatak Köyü">Pelitliyatak Köyü</option>
+                                <option value="İnkur Mahallesi">İnkur Mahallesi</option>
+                                <option value="Erenyurt Köyü">Erenyurt Köyü</option>
+                                <option value="Fevzi Çakmak Mah.">Fevzi Çakmak Mah.</option>
+                                <option value="__custom__">+ Listede Olmayan Köy Ekle...</option>
+                            </select>
+                            <div id="custom-village-wrap" style="display:none; margin-top:8px;">
+                                <input type="text" id="form-custom-village" class="form-control" aria-label="Listede olmayan köy veya mahalle adı" placeholder="Örn: Dereköy / Kadıhan Mahallesi">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="form-sacks">Tahmini Gapçuk Çuval Sayısı</label>
+                            <input type="number" id="form-sacks" class="form-control" min="5" max="150" value="30">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Köy Yolu Durumu</label>
+                            <div style="display:flex; flex-direction:column; gap:8px; margin-top:6px;">
+                                <label style="display:flex; align-items:center; gap:8px; font-weight:normal; cursor:pointer;">
+                                    <input type="radio" name="road-status" value="blocked" checked> 
+                                    <span>
+                                        <svg class="icon-svg sm accent-red" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                                        Tek şeritli köy yolu tıkalı (Acil kaldırılmalı)
+                                    </span>
+                                </label>
+                                <label style="display:flex; align-items:center; gap:8px; font-weight:normal; cursor:pointer;">
+                                    <input type="radio" name="road-status" value="courtyard"> 
+                                    <span>
+                                        <svg class="icon-svg sm accent-green" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                                        Harman avlusu önünde
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-primary" id="btn-submit-report">
+                            <svg class="icon-svg" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                            <span>Gapçuk Bildirimini Gönder (Rotaya Ekle)</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Sağ Kolon: WhatsApp Asistan Simülatörü -->
+                <div class="panel-card">
+                    <h3 class="panel-title">
+                        <svg class="icon-svg accent-green" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                        <span>WhatsApp AI Asistanı Canlı Simülasyonu</span>
+                    </h3>
+                    <p class="panel-desc">Atığı yakmadan teslim etmeyi kolaylaştıran örnek diyalog akışı:</p>
+
+                    <div class="whatsapp-phone-frame">
+                        <div class="whatsapp-header">
+                            <div class="whatsapp-avatar"><img src="assets/logo.png" alt="Gleanly"></div>
+                            <div class="whatsapp-chat-info">
+                                <h5>Gleanly Toplama Asistanı</h5>
+                                <p>Çevrimiçi | Ünye Ziraat Odası</p>
+                            </div>
+                        </div>
+
+                        <div class="whatsapp-chat-body" id="whatsapp-messages">
+                            <div class="chat-bubble farmer-bubble">
+                                <span class="chat-sender">Mustafa Yılmaz (Yazkonağı):</span>
+                                <p>Selamün aleyküm, Yazkonağı cami yukarısında patoz bitti. Yolu kapattık, 35 çuval gapçuk var. Traktör ne zaman gelir?</p>
+                                <span class="chat-time">10:30</span>
+                            </div>
+                            <div class="chat-bubble bot-bubble">
+                                <span class="chat-sender">Gleanly Asistanı:</span>
+                                <p>Aleyküm selam Mustafa Dayı! Bildirimin alındı. <strong>Durak #1</strong> olarak Ziraat Odası dinamik toplama rotasına eklendi.<br/><br/>
+                                <strong>Toplama Ekibi:</strong> Yarın 11:30 - 13:00 arası Yazkonağı hattında olacak.<br/>
+                                <strong>Hava Uyarısı:</strong> Gece nem %85'e çıkıyor. Lütfen gapçuğu ateşe verme ve bahçedeki fındık ocaklarına dökme (külleme riski var).</p>
+                                <span class="chat-time">10:31</span>
+                            </div>
+                            <div class="chat-bubble farmer-bubble">
+                                <span class="chat-sender">Mustafa Yılmaz:</span>
+                                <p>Tamamdır, yolu açacaklarsa bekletiyorum, yakmıyorum. Teşekkürler.</p>
+                                <span class="chat-time">10:32</span>
+                            </div>
+                        </div>
+
+                        <!-- Hızlı Çiftçi Diyalog Butonları (Jüri Simülasyonu) -->
+                        <div class="whatsapp-quick-actions">
+                            <span class="quick-title">
+                                <svg class="icon-svg sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                                <span>Hızlı Çiftçi Soruları (Tıkla ve AI Yanıtını Gör):</span>
+                            </span>
+                            <div class="quick-btns-row">
+                                <button type="button" class="quick-btn" onclick="window.askBotQuestion('weather')">
+                                    <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path><line x1="8" y1="19" x2="6" y2="22"></line><line x1="12" y1="19" x2="10" y2="22"></line><line x1="16" y1="19" x2="14" y2="22"></line></svg>
+                                    <span>Hava yağmurlu, ne yapayım?</span>
+                                </button>
+                                <button type="button" class="quick-btn" onclick="window.askBotQuestion('eta')">
+                                    <svg class="icon-svg sm" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                                    <span>Kamyon nerede, gecikir mi?</span>
+                                </button>
+                                <button type="button" class="quick-btn" onclick="window.askBotQuestion('road')">
+                                    <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                                    <span>Yol tamamen kapandı, acil!</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- TAB 3: AI KÜLLEME TAHMİNİ & BİYOMİMİKRİ       -->
+        <!-- ============================================== -->
+        <div id="tab-disease" class="tab-content">
+            <div class="two-col-layout">
+                <!-- Sol: Mikroklima ve Risk Motoru -->
+                <div class="panel-card">
+                    <h3 class="panel-title">
+                        <svg class="icon-svg accent-amber" viewBox="0 0 24 24"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path></svg>
+                        <span>Mikroklima Risk Analiz Motoru</span>
+                    </h3>
+                    <p class="panel-desc">Kamyonun hemen ulaşamadığı yerlerde külleme mantarı patlamasını önleyen tahmin modeli.</p>
+
+                    <div id="risk-indicator" style="margin-bottom:20px;">
+                        <!-- JS ile doldurulacak -->
+                    </div>
+
+                    <div id="risk-recommendation" style="background:rgba(15, 46, 36, 0.05); padding:14px; border-radius:var(--radius-sm); font-size:0.85rem; border-left:4px solid var(--accent-orange); margin-bottom:20px;">
+                        <!-- JS ile doldurulacak -->
+                    </div>
+
+                    <h4 style="font-size:0.95rem; color:#0F2E24; margin-bottom:10px; display:flex; align-items:center; gap:8px;">
+                        <svg class="icon-svg sm accent-red" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                        <span>Neden Ham Halde Bahçeye Atılmamalı?</span>
+                    </h4>
+                    <ul style="font-size:0.85rem; color:var(--text-secondary); padding-left:18px; line-height:1.7;">
+                        <li><strong>Yüksek C/N:</strong> Zürufun C/N oranı yaklaşık 33:1 olarak bildirilmiştir; literatürde doğrudan tarlaya uygulanması uygun bulunmamaktadır (<a href="kaynakca.html#k3" target="_blank" rel="noopener noreferrer">K3</a>).</li>
+                        <li><strong>Külleme:</strong> <em>Erysiphe corylacearum</em> fındıkta önemli verim ve kalite kaybına yol açar (<a href="kaynakca.html#k7" target="_blank" rel="noopener noreferrer">K7</a>). Gapçuğun hastalık baskısına etkisi pilotta izlenecektir.</li>
+                        <li><strong>Açıkta Yakma:</strong> Tarımsal atığın açıkta yakılması CH₄, N₂O ve CO açığa çıkarır (<a href="kaynakca.html#k5" target="_blank" rel="noopener noreferrer">K5</a>).</li>
+                    </ul>
+                </div>
+
+                <!-- Sağ: Biyomimikri ve Ekonomik Değerleme -->
+                <div class="panel-card">
+                    <h3 class="panel-title">
+                        <svg class="icon-svg accent-green" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>
+                        <span>Doğa Temelli Çözüm: GleanlyBio™</span>
+                    </h3>
+                    <p class="panel-desc">Mikrobiyal aktivatörle kompostlama yaklaşımı (süre pilotta ölçülecek):</p>
+
+                    <div style="border-radius:var(--radius-md); overflow:hidden; margin-bottom:16px; height:140px; border:1px solid rgba(30, 158, 90, 0.3);">
+                        <img src="assets/faq/faq5_kompost.jpg" alt="Organik kompost" style="width:100%; height:100%; object-fit:cover;" loading="lazy">
+                    </div>
+
+                    <div style="background:rgba(252, 253, 252, 0.6); border:1px solid rgba(15, 46, 36, 0.08); border-left:3px solid #167A45; padding:14px 16px; border-radius:var(--radius-md); margin-bottom:14px;">
+                        <h4 style="color:#167A45; font-size:0.9rem; margin-bottom:6px; display:flex; align-items:center; gap:8px;">
+                            <svg class="icon-svg sm accent-green" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                            <span>Trichoderma ile Kompost Yaklaşımı</span>
+                        </h4>
+                        <ol style="font-size:0.8rem; color:#1F3A2E; padding-left:18px; line-height:1.55;">
+                            <li><strong>Mikrobiyal Aktivatör:</strong> Trichoderma bazlı kompost aktivatörlerinin pirinç samanı ve bitki materyali gibi substratlarda ayrışmayı hızlandırdığı bildirilmiştir (<a href="kaynakca.html#k9" target="_blank" rel="noopener noreferrer">K9</a>, <a href="kaynakca.html#k10" target="_blank" rel="noopener noreferrer">K10</a>).</li>
+                            <li><strong>Pilot Hedefi:</strong> Zürufta doz ve süre henüz ölçülmedi; sıcaklık, nem ve olgunluk izlenerek belirlenecek.</li>
+                            <li><strong>Köye Dönüş:</strong> Olgunlaşan kompost, dönüş seferinde çiftçiye ücretsiz ulaştırılır.</li>
+                        </ol>
+                    </div>
+
+                    <div style="background:rgba(252, 253, 252, 0.6); border:1px solid rgba(15, 46, 36, 0.08); border-left:3px solid #C9935E; padding:14px 16px; border-radius:var(--radius-md);">
+                        <h4 style="color:#96622B; font-size:0.9rem; margin-bottom:6px; display:flex; align-items:center; gap:8px;">
+                            <svg class="icon-svg sm accent-amber" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                            <span>Enerji Değeri ve Pazar Bilgisi</span>
+                        </h4>
+                        <p style="font-size:0.8rem; color:#1F3A2E; line-height:1.5;">
+                            Briketlenmiş zürufta alt ısıl değer 4.232 kcal/kg olarak ölçülmüştür (<a href="kaynakca.html#k1" target="_blank" rel="noopener noreferrer">K1</a>). Santral satın alma sorumlusuna göre (e-posta, 22 Ekim 2026) alım fiyatı 2.000 TL/ton + KDV, azami nem %35'tir; alım santralin kantarında yapılır, nakliyeyi tedarikçi üstlenir (<a href="kaynakca.html#d-fiyat" target="_blank" rel="noopener noreferrer">Kaynakça</a>).
+                        </p>
+                    </div>
+                </div>
+            <!-- Çiftçi & BES Kazan-Kazan Adil Matematik Modeli (Bölüm 5 Hesabı) -->
+            <div class="panel-card" style="margin-top: 18px; border: 1px solid rgba(15, 46, 36, 0.08); background: var(--bg-card);">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
+                    <h3 class="panel-title" style="margin:0; font-size:1.05rem;">
+                        <svg class="icon-svg accent-green" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                        <span>40 Çuval Gapçuk: Adil Çiftçi Teşviki & Birim Ekonomi Analizi</span>
+                    </h3>
+                    <span class="badge badge-cop" style="font-size:0.75rem;">Örnek Hesap • Varsayımlara Dayalı</span>
+                </div>
+                <p class="panel-desc" style="margin-bottom:12px;">
+                    Çiftçiyi atığı yakmaya veya dereye dökmeye mecbur bırakmayan 4 bileşenli örnek değer takas modeli. Tutarlar varsayımdır ve pilotta doğrulanacaktır (<a href="kaynakca.html#d-ekonomi" target="_blank" rel="noopener noreferrer">Kaynakça</a>):
+                </p>
+
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:14px;">
+                    <div style="background:rgba(252, 253, 252, 0.7); border:1px solid rgba(15, 46, 36, 0.08); padding:12px 14px; border-radius:var(--radius-sm);">
+                        <div style="font-size:0.72rem; color:#5B6B61; text-transform:uppercase; font-weight:700;">Girdi (Üretici Katkısı)</div>
+                        <div style="font-size:1.1rem; font-weight:800; color:#0F2E24; margin:3px 0;">40 Çuval Gapçuk</div>
+                        <div style="font-size:0.75rem; color:#065F46;">~1.800 kg çiğ harman zürufu yol kenarından teslim alınır.</div>
+                    </div>
+                    <div style="background:rgba(252, 253, 252, 0.7); border:1px solid rgba(15, 46, 36, 0.08); border-top:2px solid #167A45; padding:12px 14px; border-radius:var(--radius-sm);">
+                        <div style="font-size:0.72rem; color:#167A45; text-transform:uppercase; font-weight:700;">1. Doğrudan Biyo-Gübre</div>
+                        <div style="font-size:1.1rem; font-weight:800; color:#167A45; margin:3px 0;">2 Çuval (100 kg) Kompost</div>
+                        <div style="font-size:0.75rem; color:#D1FAE5;">Ücretsiz kapıya teslim (Piyasa değeri: <strong>~1.200 ₺</strong>).</div>
+                    </div>
+                    <div style="background:rgba(252, 253, 252, 0.7); border:1px solid rgba(15, 46, 36, 0.08); border-top:2px solid #C9935E; padding:12px 14px; border-radius:var(--radius-sm);">
+                        <div style="font-size:0.72rem; color:#96622B; text-transform:uppercase; font-weight:700;">2. Ziraat Odası Kuponu</div>
+                        <div style="font-size:1.1rem; font-weight:800; color:#96622B; margin:3px 0;">%30 İndirim Kuponu</div>
+                        <div style="font-size:0.75rem; color:#FEF3C7;">Varsayımsal gübre fiyatı üzerinden <strong>~700 ₺</strong> tasarruf.</div>
+                    </div>
+                    <div style="background:rgba(252, 253, 252, 0.7); border:1px solid rgba(15, 46, 36, 0.08); border-top:2px solid #0284C7; padding:12px 14px; border-radius:var(--radius-sm);">
+                        <div style="font-size:0.72rem; color:#0369A1; text-transform:uppercase; font-weight:700;">3. Nakliye & İlaç Tasarrufu</div>
+                        <div style="font-size:1.1rem; font-weight:800; color:#38BDF8; margin:3px 0;">2.300 ₺ Dolaylı Kazanç</div>
+                        <div style="font-size:0.75rem; color:#E0F2FE;">Harman taşıma (800 ₺) + ilaç tasarrufu (1.500 ₺), varsayım.</div>
+                    </div>
+                </div>
+
+                <div style="background:rgba(252, 253, 252, 0.85); border:1px solid rgba(30, 158, 90, 0.3); padding:10px 16px; border-radius:var(--radius-sm); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+                    <div>
+                        <strong style="color:#0F2E24; font-size:0.88rem;">Toplam Net Çiftçi Katma Değeri:</strong>
+                        <span style="color:#167A45; font-size:1.15rem; font-weight:800; margin-left:8px;">4.200 ₺ / Harman Sezonu</span>
+                    </div>
+                    <div style="font-size:0.75rem; color:#3D5247;">
+                        Çarşamba BES Değeri: <strong>~3.600 ₺</strong> • Önlenen Sera Gazı: <strong>~0.14 Ton CO₂e</strong>
+                    </div>
+                </div>
+
+                <!-- 2. Kasa Analizi: Toplama Filosu & Santral Nakit Akışı (10 Tonluk Günlük Ring) -->
+                <div style="background:rgba(252, 253, 252, 0.8); border:1px solid rgba(15, 46, 36, 0.08); padding:12px 16px; border-radius:var(--radius-sm);">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+                        <span style="font-size:0.75rem; font-weight:700; color:#96622B; text-transform:uppercase; letter-spacing:0.3px;">
+                            Filo İşletme Nakit Akışı (9,9 Ton / 220 Çuval Sefer, Varsayımlara Dayalı)
+                        </span>
+                        <span style="color:#96622B; font-size:0.72rem; padding:2px 6px;">
+                            Kendi Kendini Finanse Eden Model
+                        </span>
+                    </div>
+                    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px; font-size:0.82rem;">
+                        <div style="color:#1F3A2E;">
+                            <span style="color:#5B6B61;">Santral Kantar Hasılatı:</span><br/>
+                            <strong style="color:#167A45; font-size:1.05rem;">+19.800 ₺</strong> <small style="color:#167A45;">(9,9 t x 2.000 ₺, KDV hariç)</small>
+                        </div>
+                        <div style="color:#1F3A2E;">
+                            <span style="color:#5B6B61;">Dizel Yakıt & Operasyon:</span><br/>
+                            <strong style="color:#DC2626; font-size:1.05rem;">-3.500 ₺</strong> <small style="color:#B91C1C;">(Dizel + şoför, varsayım)</small>
+                        </div>
+                        <div style="color:#1F3A2E;">
+                            <span style="color:#5B6B61;">Biyo-Kompost Üretim Maliyeti:</span><br/>
+                            <strong style="color:#DC2626; font-size:1.05rem;">-100 ₺</strong> <small style="color:#B91C1C;">(Kompost üretimi, varsayım)</small>
+                        </div>
+                        <div style="color:#1F3A2E; background:rgba(30, 158, 90, 0.12); padding:6px 10px; border-radius:6px; border:1px solid rgba(30, 158, 90, 0.3);">
+                            <span style="color:#167A45; font-weight:700;">Sefer Başı Net Kasa Kârı:</span><br/>
+                            <strong style="color:#0F2E24; font-size:1.15rem; font-weight:800;">+16.200 ₺ / Sefer</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bilimsel Kaynakça & Doğrulama Raporları (Tab 3 Altı) -->
+            <div class="references-container">
+                <div class="references-header">
+                    <h4>
+                        <svg class="icon-svg accent-green" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                        <span>Kaynakça ve Doğrulama</span>
+                    </h4>
+                </div>
+                <p class="references-sub">Rakamların dayanakları, kaynakta bulunamayanlar ve varsayımlar <a href="kaynakca.html" target="_blank" rel="noopener noreferrer" style="color:#167A45;">Kaynakça ve Doğrulama</a> sayfasında listelenmiştir:</p>
+
+                <div class="references-grid">
+                    <div class="ref-item">
+                        <div class="ref-org"><span>Ondokuz Mayıs Üniversitesi (K1, K2)</span></div>
+                        <div class="ref-title">Fındık Zurufundan Yakıt Briketi</div>
+                        <div class="ref-desc">Briketlenmiş fındık zurufunda alt ısıl değer 4.232 cal/g ölçülmüştür. Aynı ekip, Karadeniz Bölgesi'nde yılda yaklaşık 200 bin ton fındık atığı açığa çıktığını bildirmektedir.</div>
+                        <a href="https://doi.org/10.7161/omuanajas.302527" target="_blank" rel="noopener noreferrer" class="ref-link">
+                            <span>Makale (DOI)</span>
+                            <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                        </a>
+                    </div>
+                    <div class="ref-item">
+                        <div class="ref-org"><span>Ordu Üniversitesi (K3)</span></div>
+                        <div class="ref-title">Fındık Atığı Ürünlerinin Değerlendirilmesi</div>
+                        <div class="ref-desc">Zürufun C/N oranı yaklaşık 33:1, yıllık miktarı yaklaşık 500 bin ton olarak verilmektedir. Doğada kendi halinde ayrışması yaklaşık 2 yıl sürer.</div>
+                        <a href="https://doi.org/10.29278/azd.1362301" target="_blank" rel="noopener noreferrer" class="ref-link">
+                            <span>Makale (DOI)</span>
+                            <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                        </a>
+                    </div>
+                    <div class="ref-item">
+                        <div class="ref-org"><span>IPCC (K5, K6)</span></div>
+                        <div class="ref-title">Tarımsal Atık Yakma Emisyonları</div>
+                        <div class="ref-desc">Tarımsal atık yakmada CH₄ 2,7 g/kg ve N₂O 0,07 g/kg kuru madde; yanma faktörü 0,80. GWP100: CH₄ 28, N₂O 265. Sonuç yaklaşık 0,075 t CO₂e / ton atıktır (biyojenik CO₂ hariç).</div>
+                        <a href="https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol4.html" target="_blank" rel="noopener noreferrer" class="ref-link">
+                            <span>IPCC 2006, Cilt 4</span>
+                            <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                        </a>
+                    </div>
+                    <div class="ref-item">
+                        <div class="ref-org"><span>Ordu Üniversitesi ve Fındık Araştırma Enstitüsü (K7, K8)</span></div>
+                        <div class="ref-title">Fındıkta Külleme (Erysiphe corylacearum)</div>
+                        <div class="ref-desc">Külleme hastalığı fındıkta önemli verim ve kalite kayıplarına neden olmaktadır. Makalelerde yüzde olarak bir kayıp oranı verilmemektedir.</div>
+                        <a href="https://doi.org/10.29278/azd.656526" target="_blank" rel="noopener noreferrer" class="ref-link">
+                            <span>Makale (DOI)</span>
+                            <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            Gleanly · Circular Resource Intelligence | Climathon 2026 | <strong>Taha Buğra Çiçek</strong> (Ünye / Ordu)<br/>
+            Platform tarımsal biyokütle için tasarlanıyor; bu demodaki veriler ilk pilot olan fındık zürufuna aittir.<br/>
+            Altyapı: Leaflet.js (OSRM Canlı Yol Navigasyonu) • Open-Meteo Canlı API • Modüler ES6 Mimarisi • <a href="kaynakca.html" target="_blank" rel="noopener noreferrer" style="color:inherit;">Kaynakça ve Doğrulama</a>
+        </footer>
+
+    </div>
+
+    <!-- Toast Bildirimi -->
+    <div id="toast" class="toast-msg"></div>
+
+    <!-- ============================================== -->
+    <!-- FAQ & ONBOARDING BİLGİ MERKEZİ MODALI (6 SORU) -->
+    <!-- ============================================== -->
+    <div id="faq-modal" class="modal-overlay" onclick="if(event.target === this) closeFaqModal()">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <div class="modal-title-wrap">
+                    <svg class="icon-svg md accent-green" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                    <div>
+                        <h3>Gleanly Bilgi Merkezi & Saha Gerçekleri</h3>
+                        <p id="modal-faq-subtitle">İlk pilot: fındık zürufu. Jüri ve değerlendiriciler için 3 temel saha gerçeği</p>
+                    </div>
+                </div>
+                <button class="modal-close-btn" onclick="closeFaqModal()">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <p class="modal-scope-note">
+                    <strong>Kapsam:</strong> Gleanly, tarımsal biyokütleyi (meyve ve sebze artıkları, hasat ve budama artığı) köyden alıcıya taşımayı hedefliyor. İlk pilot <strong>Ordu / Ünye'de fındık zürufu</strong> ile planlanıyor. Bu sayfadaki sayılar yalnızca fındık zürufu içindir; diğer atık türleri için nem sınırı, çuval ağırlığı ve alıcı bilgisi pilot sonrasında ayrıca doğrulanacaktır.
+                </p>
+                <div class="faq-grid">
+
+                    <!-- Soru 1 -->
+                    <div class="faq-card">
+                        <div class="faq-card-media">
+                            <img src="assets/faq/faq1_patoz.jpg" alt="Fındık Zürufu ve Harman Biyokütlesi" loading="lazy">
+                            <span class="faq-card-badge">Briket alt ısıl değeri 4.232 kcal/kg</span>
+                        </div>
+                        <div class="faq-card-content">
+                            <h4>1. Gapçuk (Züruf) Nedir ve Neden Değerlidir?</h4>
+                            <p>
+                                Fındığın hasat sonrası harman patozunda sert kabuktan ayrılan yeşil/kahverengi dış kabuğudur. Briketlenmiş halde <strong>alt ısıl değeri 4.232 kcal/kg</strong> olarak ölçülmüştür (laboratuvar çalışması). Kompostlandığında ise toprağa organik madde ve potasyum sağlayabilir.
+                            </p>
+                            <div class="ref-citation">
+                                <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                <span>Kaynak: <a href="kaynakca.html#k1" target="_blank" rel="noopener noreferrer">K1</a>, <a href="kaynakca.html#k2" target="_blank" rel="noopener noreferrer">K2</a>, <a href="kaynakca.html#k3" target="_blank" rel="noopener noreferrer">K3</a> (Kaynakça)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Soru 2 -->
+                    <div class="faq-card">
+                        <div class="faq-card-media">
+                            <img src="assets/faq/faq2_kulleme.jpg" alt="Külleme Mantarı ve Fındık Yaprağı" loading="lazy">
+                            <span class="faq-card-badge" style="color:#B91C1C; border-color:rgba(239,68,68,0.4);">C/N ≈ 33:1 · Doğrudan Serilmemeli</span>
+                        </div>
+                        <div class="faq-card-content">
+                            <h4>2. Neden Bahçeye Rastgele Dökülmemeli?</h4>
+                            <p>
+                                Zürufun C/N (karbon/azot) oranı yaklaşık <strong>33:1</strong> olarak bildirilmiştir ve bu yüksek oran nedeniyle tarım alanlarına doğrudan uygulanması uygun görülmemektedir. Doğada kendi halinde ayrışması yaklaşık 2 yıl sürer. Fındık küllemesi (<em>Erysiphe corylacearum</em>) ise önemli verim ve kalite kaybına yol açan bir hastalıktır; gapçuğun hastalık baskısına etkisi pilotta izlenecektir.
+                            </p>
+                            <div class="ref-citation">
+                                <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                <span>Kaynak: <a href="kaynakca.html#k3" target="_blank" rel="noopener noreferrer">K3</a>, <a href="kaynakca.html#k7" target="_blank" rel="noopener noreferrer">K7</a>, <a href="kaynakca.html#k8" target="_blank" rel="noopener noreferrer">K8</a> (Kaynakça)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Soru 3 -->
+                    <div class="faq-card">
+                        <div class="faq-card-media">
+                            <img src="assets/faq/faq3_yakma.jpg" alt="Yol Kenarına Yığılmış Züruf ve Duman Tehlikesi" loading="lazy">
+                            <span class="faq-card-badge" style="color:#96622B; border-color:rgba(201, 147, 94, 0.4);">Çevre Kanunu md. 8</span>
+                        </div>
+                        <div class="faq-card-content">
+                            <h4>3. Yol Kenarına Atma ve Açıkta Yakma Neden Sorun?</h4>
+                            <p>
+                                2872 sayılı Çevre Kanunu madde 8, her türlü atığın çevreye zarar verecek şekilde, yönetmeliklerdeki standartlara aykırı biçimde alıcı ortama verilmesini ve benzeri faaliyetleri yasaklar. Yol kenarında bırakılan atık tek şeritli dağ yollarını daraltır. Açıkta yakma ise IPCC 2006 emisyon faktörlerine göre her ton kuru madde için yaklaşık 2,7 kg CH₄ ve 0,07 kg N₂O açığa çıkarır; bu yaklaşık <strong>0,075 t CO₂e / ton</strong> eder (biyojenik CO₂ hariç).
+                            </p>
+                            <div class="ref-citation">
+                                <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                <span>Kaynak: <a href="kaynakca.html#k5" target="_blank" rel="noopener noreferrer">K5</a>, <a href="kaynakca.html#k6" target="_blank" rel="noopener noreferrer">K6</a>, <a href="kaynakca.html#k11" target="_blank" rel="noopener noreferrer">K11</a> (Kaynakça)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Diğer Soruları Aç / Kapat Butonu -->
+                    <div class="faq-expand-wrapper">
+                        <button type="button" class="btn-faq-expand" id="btn-faq-expand" onclick="window.toggleFaqCards()">
+                            <span id="faq-expand-text">Tüm Saha & Operasyonel Soruları Gör (5 Ek Soru)</span>
+                            <svg class="icon-svg sm" id="faq-expand-icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                    </div>
+
+                    <!-- Soru 4 -->
+                    <div class="faq-card faq-card-extra">
+                        <div class="faq-card-media">
+                            <div class="faq-infographic-banner faq-banner-gps">
+                                <div style="display:flex; align-items:center; justify-content:center; gap:20px; width:100%; margin-bottom:12px;">
+                                    <div style="background:rgba(15, 46, 36, 0.1); border:1px solid rgba(15, 46, 36, 0.2); border-radius:50%; width:54px; height:54px; display:flex; align-items:center; justify-content:center;">
+                                        <svg class="icon-svg lg accent-green" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                                    </div>
+                                    <div style="display:flex; flex-direction:column; align-items:center;">
+                                        <svg class="icon-svg sm accent-amber" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                        <span style="font-size:0.68rem; color:#5B6B61; margin-top:2px;">Mevcut GPS</span>
+                                    </div>
+                                    <div style="background:rgba(15, 46, 36, 0.1); border:1px solid rgba(15, 46, 36, 0.2); border-radius:50%; width:54px; height:54px; display:flex; align-items:center; justify-content:center;">
+                                        <svg class="icon-svg lg accent-blue" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                                    </div>
+                                </div>
+                                <div style="font-size:0.76rem; color:#1F3A2E; font-weight:600; text-align:center;">
+                                    Mevcut GPS Telemetrisi & OSRM API
+                                </div>
+                            </div>
+                            <span class="faq-card-badge">Hedef: Sıfır Yeni Donanım</span>
+                        </div>
+                        <div class="faq-card-content">
+                            <h4>4. Kamyon Filosuna Yeni Cihaz Takılacak mı?</h4>
+                            <p>
+                                Hedefimiz yeni donanım gerektirmemek: üretici kendi telefonuyla bildirir, rota OSRM üzerinden planlanır ve araçlarda varsa mevcut GPS cihazları kullanılır. Bölgedeki araçların ne kadarında telemetri bulunduğu henüz doğrulanmadı; pilotta netleşecek.
+                            </p>
+                            <div class="ref-citation">
+                                <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                <span>Kaynak: tasarım varsayımı, pilotta doğrulanacak</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Soru 5 -->
+                    <div class="faq-card faq-card-extra">
+                        <div class="faq-card-media">
+                            <div class="faq-infographic-banner faq-banner-incentive">
+                                <div style="display:flex; align-items:center; justify-content:center; gap:12px; width:100%; margin-bottom:8px;">
+                                    <div style="background:rgba(201, 147, 94, 0.2); border:1px solid rgba(201, 147, 94, 0.4); border-radius:12px; padding:8px 12px; text-align:center;">
+                                        <div style="font-size:0.68rem; color:#96622B; font-weight:700;">GİRDİ</div>
+                                        <div style="font-size:1.1rem; font-weight:800; color:#0F2E24;">40 Çuval</div>
+                                    </div>
+                                    <svg class="icon-svg md accent-green" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                                    <div style="background:rgba(30, 158, 90, 0.2); border:1px solid rgba(30, 158, 90, 0.4); border-radius:12px; padding:8px 12px; text-align:center;">
+                                        <div style="font-size:0.68rem; color:#167A45; font-weight:700;">KAZANÇ</div>
+                                        <div style="font-size:1.1rem; font-weight:800; color:#167A45;">2 Çuval Kompost</div>
+                                    </div>
+                                </div>
+                                <div style="font-size:0.75rem; color:#92400E; font-weight:600; text-align:center;">
+                                    + %30 Gübre Kuponu + 2.300 ₺ Masraf Tasarrufu
+                                </div>
+                            </div>
+                            <span class="faq-card-badge">Örnek Hesap: ~4.200 ₺</span>
+                        </div>
+                        <div class="faq-card-content">
+                            <h4>5. Çiftçiye 40 Çuval Gapçuğa Ne Veriyoruz?</h4>
+                            <p>
+                                Çiftçiyi mağdur etmeyen 4 bileşenli örnek takas: 40 çuval (~1,8 ton) gapçuk teslim eden üreticiye <strong>2 çuval (100 kg) kompost ücretsiz</strong> teslim edilir (örnek değer ~1.200 ₺). İlave gübre alımında <strong>%30 indirim kuponu</strong> öngörülür (~700 ₺). Harman temizleme masrafı ortadan kalkar (~800 ₺) ve ilaç masrafında azalma varsayılır (~1.500 ₺). Bu örnekte toplam fayda <strong>~4.200 ₺</strong>'dir; tutarlar varsayımdır ve pilotta doğrulanacaktır.
+                            </p>
+                            <div class="ref-citation">
+                                <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                <span>Kaynak: varsayım, pilotta doğrulanacak</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Soru 6 -->
+                    <div class="faq-card faq-card-extra">
+                        <div class="faq-card-media">
+                            <div class="faq-infographic-banner faq-banner-scale">
+                                <div style="display:flex; align-items:center; justify-content:center; gap:16px; width:100%; margin-bottom:8px;">
+                                    <div style="text-align:center;">
+                                        <div style="font-size:0.7rem; color:#1D4ED8; font-weight:700;">KARADENİZ</div>
+                                        <div style="font-size:1.15rem; font-weight:800; color:#0F2E24;">≈734 bin ha</div>
+                                        <div style="font-size:0.65rem; color:#167A45;">Fındık Zürufu</div>
+                                    </div>
+                                    <svg class="icon-svg md accent-blue" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                                    <div style="text-align:center;">
+                                        <div style="font-size:0.7rem; color:#1D4ED8; font-weight:700;">EGE & AKDENİZ</div>
+                                        <div style="font-size:1.15rem; font-weight:800; color:#0F2E24;">Zeytin & Pamuk</div>
+                                        <div style="font-size:0.65rem; color:#96622B;">Pirina & Sap</div>
+                                    </div>
+                                </div>
+                                <div style="font-size:0.76rem; color:#075985; font-weight:700; text-align:center;">
+                                    Diğer tarımsal atıklara uyarlanabilir (hedef)
+                                </div>
+                            </div>
+                            <span class="faq-card-badge">≈734 bin ha · 200–500 bin ton/yıl</span>
+                        </div>
+                        <div class="faq-card-content">
+                            <h4>6. Bu Model Karadeniz Dışına Nasıl Ölçeklenir?</h4>
+                            <p>
+                                Ordu/Ünye pilot havzamızdır. Türkiye'de yaklaşık <strong>734 bin hektar fındık alanı</strong> bulunur ve yılda yaklaşık <strong>200–500 bin ton züruf</strong> açığa çıktığı bildirilmektedir (kaynaklar arasında fark vardır). Aynı toplama ve yönlendirme mantığının zeytin pirinası gibi diğer tarımsal atıklara uyarlanması hedeflenmektedir; henüz denenmemiştir.
+                            </p>
+                            <div class="ref-citation">
+                                <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                <span>Kaynak: <a href="kaynakca.html#k2" target="_blank" rel="noopener noreferrer">K2</a>, <a href="kaynakca.html#k3" target="_blank" rel="noopener noreferrer">K3</a> (Kaynakça)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Soru 7 -->
+                    <div class="faq-card faq-card-extra">
+                        <div class="faq-card-media">
+                            <div class="faq-infographic-banner" style="background:linear-gradient(135deg, rgba(2,132,199,0.3) 0%, rgba(252, 253, 252, 0.95) 100%);">
+                                <div style="display:flex; align-items:center; justify-content:center; gap:14px; width:100%; margin-bottom:8px;">
+                                    <div style="background:rgba(2,132,199,0.25); border:1px solid rgba(56,189,248,0.4); border-radius:10px; padding:6px 10px; text-align:center;">
+                                        <div style="font-size:0.65rem; color:#0369A1; font-weight:700;">KÖY RINGI</div>
+                                        <div style="font-size:0.95rem; font-weight:800; color:#0F2E24;">10t Kamyon</div>
+                                    </div>
+                                    <svg class="icon-svg sm accent-green" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                                    <div style="background:rgba(30, 158, 90, 0.25); border:1px solid rgba(30, 158, 90, 0.4); border-radius:10px; padding:6px 10px; text-align:center;">
+                                        <div style="font-size:0.65rem; color:#167A45; font-weight:700;">BES NAKLİYE</div>
+                                        <div style="font-size:0.95rem; font-weight:800; color:#167A45;">25t Tır</div>
+                                    </div>
+                                </div>
+                                <div style="font-size:0.75rem; color:#075985; font-weight:600; text-align:center;">
+                                    2 Kademeli Hibrit Kırsal Lojistik
+                                </div>
+                            </div>
+                            <span class="faq-card-badge">Hub-and-Spoke Kırsal Dağıtım</span>
+                        </div>
+                        <div class="faq-card-content">
+                            <h4>7. Dik ve Dar Dağ Yollarına 25 Tonluk Tır Nasıl Girer?</h4>
+                            <p>
+                                Karadeniz coğrafyasında devasa tır dağ köyüne sokulmaz. Gleanly <strong>2 kademeli hibrit lojistik (Hub-and-Spoke)</strong> uygular: Köylerden zürufu <strong>10-12 tonluk kırsal damperli ring kamyonları</strong> toplar. Ünye Ziraat Odası aktarma merkezinde yük konsolide edilir ve Çarşamba BES kantar teslimine <strong>tek bir 25 tonluk tırla</strong> sevk edilir. Böylece hem köy yolunda kaza ve sıkışma önlenir hem de uzun yol tek bir araçla yapılır.
+                            </p>
+                            <div class="ref-citation">
+                                <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                <span>Kaynak: tasarım varsayımı; mesafe OSRM ile ölçüldü (<a href="kaynakca.html#d-mesafe" target="_blank" rel="noopener noreferrer">Kaynakça</a>)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Soru 8 -->
+                    <div class="faq-card faq-card-extra">
+                        <div class="faq-card-media">
+                            <div class="faq-infographic-banner" style="background:linear-gradient(135deg, rgba(201, 147, 94, 0.3) 0%, rgba(252, 253, 252, 0.95) 100%);">
+                                <div style="display:flex; align-items:center; justify-content:center; gap:14px; width:100%; margin-bottom:8px;">
+                                    <div style="background:rgba(30, 158, 90, 0.25); border:1px solid rgba(30, 158, 90, 0.4); border-radius:10px; padding:6px 10px; text-align:center;">
+                                        <div style="font-size:0.65rem; color:#167A45; font-weight:700;">NEM &le; %35</div>
+                                        <div style="font-size:0.92rem; font-weight:800; color:#167A45;">BES Santral</div>
+                                    </div>
+                                    <span style="color:#5B6B61; font-size:0.8rem;">|</span>
+                                    <div style="background:rgba(201, 147, 94, 0.25); border:1px solid rgba(201, 147, 94, 0.4); border-radius:10px; padding:6px 10px; text-align:center;">
+                                        <div style="font-size:0.65rem; color:#96622B; font-weight:700;">NEM &gt; %35</div>
+                                        <div style="font-size:0.92rem; font-weight:800; color:#96622B;">Biyo-Kompost</div>
+                                    </div>
+                                </div>
+                                <div style="font-size:0.75rem; color:#92400E; font-weight:600; text-align:center;">
+                                    Dijital Prob Nem Ölçümü & Akıllı Yönlendirme
+                                </div>
+                            </div>
+                            <span class="faq-card-badge">Azami nem %35 (santral yazışması)</span>
+                        </div>
+                        <div class="faq-card-content">
+                            <h4>8. Yağmur Yağarsa ve Nem %35 Sınırını Aşarsa Ne Olur?</h4>
+                            <p>
+                                Santral satın alma sorumlusuna göre (e-posta, 22 Ekim 2026) <strong>kabul edilen azami nem oranı %35'tir</strong>. Toplama ekibinin el tipi nem ölçerle ölçüm yapması planlanır: nem <strong>%35 altındaysa</strong> atık santrale, <strong>%35 üstündeyse</strong> kompostlama hattına (GleanlyBio) yönlendirilir.
+                            </p>
+                            <div class="ref-citation">
+                                <svg class="icon-svg sm" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                                <span>Kaynak: santral e-posta yazışması (<a href="kaynakca.html#d-fiyat" target="_blank" rel="noopener noreferrer">Kaynakça</a>)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Modal Altı Aksiyon Çubuğu -->
+            <div class="modal-footer">
+                <div class="modal-footer-note">
+                    <svg class="icon-svg sm accent-green" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    <span>Saha doğrulaması pilot aşamasında yapılacak</span>
+                </div>
+                <button class="btn-modal-action" onclick="closeFaqModal(true)">
+                    <span>Projeyi ve Canlı Rotayı İncele</span>
+                    <svg class="icon-svg sm" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    
+    <!-- Modüler ES6 Master Uygulama Scripti -->
+    <script type="module" src="js/app.js"></script>
+
+
+</body>
+</html>

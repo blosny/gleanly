@@ -1,9 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Gleanly Döngüsü</title>
-<link rel="icon" type="image/png" href="assets/favicon.png">
-    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="claude:viewport-fit-sides" content="cover">
-<style>html,body{background:#071215;color:#F1F4F2;margin:0;color-scheme:dark}</style>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Gleanly Döngüsü</title><link rel="icon" type="image/png" href="assets/favicon.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><meta name="claude:viewport-fit-sides" content="cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>html,body{background:#071215;color:#F1F4F2;margin:0;color-scheme:dark}</style></head><body>
 <div id="root"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
@@ -269,7 +264,15 @@ function GleanlyDongu() {
 
       <header className="gx-head">
         <div className="gx-brand">
-          <img className="gx-logo" src="assets/logo-dark.png" alt="Gleanly: Circular Resource Intelligence" />
+          <div style={{ display: "flex", alignItems: "center", gap: "14px", flexWrap: "wrap", marginBottom: "10px" }}>
+            <a href="index.html" aria-label="Gleanly Ana Sayfa">
+              <img className="gx-logo" src="assets/logo-dark.png" alt="Gleanly: Circular Resource Intelligence" style={{ marginBottom: 0 }} />
+            </a>
+            <nav aria-label="Sayfa gezintisi" style={{ display: "inline-flex", gap: "8px", flexWrap: "wrap" }}>
+              <a href="index.html" className="gx-btn gx-glass" style={{ textDecoration: "none", fontSize: "12px", padding: "6px 12px" }}>← Ana Sayfa</a>
+              <a href="panel.html" className="gx-btn gx-glass" style={{ textDecoration: "none", fontSize: "12px", padding: "6px 12px" }}>Operatör Paneli →</a>
+            </nav>
+          </div>
           <p className="gx-eyebrow">
             <span className="gx-dot" /> Gleanly · Climathon 2026 · Siemens × UP School
           </p>

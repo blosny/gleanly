@@ -11,6 +11,12 @@ let markersLayer = null;
 let routePolyline = null;
 let routeShadowPolyline = null;
 
+export function invalidateMapSize() {
+    if (mapInstance) {
+        setTimeout(() => mapInstance.invalidateSize(), 60);
+    }
+}
+
 export function initMap(containerId, reports) {
     if (mapInstance) {
         mapInstance.remove();

@@ -6,9 +6,9 @@
 
 import { CONFIG, INITIAL_REPORTS } from './data.js';
 import { fetchUnyeWeather } from './weather.js';
-import { initMap, renderReports, updateFilterCounts } from './map.js';
+import { initMap, renderReports, updateFilterCounts, invalidateMapSize } from './map.js?v=2';
 import { initChatSimulator, updateChatWeather } from './chat.js';
-import { initModal } from './modal.js';
+import { initModal } from './modal.js?v=2';
 import { initLanguage } from './lang.js';
 
 let reports = [...INITIAL_REPORTS];
@@ -21,21 +21,27 @@ document.addEventListener('DOMContentLoaded', async () => {
     // 1. Haritayı başlat
     initMap('map', reports);
 
-    // 2. Canlı hava ve mikroklima risk motorunu çek
-    await loadWeather();
+    // 2. Sekme geçişlerini ve URL ?tab= yönlendirmesini beklemeden başlat
+    setupTabNavigation();
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialTab = urlParams.get('tab');
+    if (initialTab === 'farmer') {
+        window.switchRole('farmer');
+    } else if (initialTab === 'disease') {
+        const tabDisease = document.getElementById('tab-btn-disease');
+        if (tabDisease) tabDisease.click();
+    }
 
-    // 3. Metrikleri ve durak listesini güncelle
+    // 3. Metrikleri, durak listesini ve WhatsApp simülatörünü hemen hazırla
     updateMetrics();
     renderReportList();
-
-    // 4. WhatsApp simülatörünü ve çiftçi formunu bağla
     initChatSimulator(currentWeatherData, handleNewReport);
 
-    // 5. Sekme geçişlerini başlat
-    setupTabNavigation();
+    // 4. Bilgi Merkezi Modalını başlat (?tab= deep-link ile gelindiyse otomatik açma)
+    initModal({ suppressAutoOpen: Boolean(initialTab) });
 
-    // 6. Jüri & Onboarding Bilgi Merkezi Modalını başlat (İlk ziyarette otomatik açılır)
-    initModal();
+    // 5. Canlı hava ve mikroklima risk motorunu arka planda çek
+    await loadWeather();
 });
 
 async function loadWeather() {
@@ -133,6 +139,7 @@ function setupTabNavigation() {
             const targetId = btn.getAttribute('data-target');
             const targetContent = document.getElementById(targetId);
             if (targetContent) targetContent.classList.add('active');
+            if (targetId === 'tab-operator') invalidateMapSize();
         });
     });
 }
